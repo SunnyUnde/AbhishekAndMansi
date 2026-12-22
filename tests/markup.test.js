@@ -81,7 +81,7 @@ test("the markup an unscripted guest reads matches content.js mr exactly", () =>
 // broken. Only startCountdown can fill these in, so only startCountdown may
 // show them.
 test("the countdown heading and digits start hidden in the markup", () => {
-  for (const id of ["countdown-heading", "countdown-units", "countdown-passed"]) {
+  for (const id of ["countdown-heading", "countdown-units", "countdown-begun", "countdown-passed"]) {
     const tag = html.match(new RegExp(`<[a-z0-9]+ id="${id}"[^>]*>`));
     assert.ok(tag, `no element with id="${id}"`);
     assert.match(tag[0], /\shidden[\s>]/, `id="${id}" is not hidden in the markup`);

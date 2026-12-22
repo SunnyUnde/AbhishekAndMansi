@@ -24,6 +24,7 @@ function applyTranslations(root, lang) {
 
 function startCountdown(root) {
   const units = root.getElementById("countdown-units");
+  const begunNote = root.getElementById("countdown-begun");
   const passedNote = root.getElementById("countdown-passed");
   const section = root.getElementById("countdown");
   // The heading and the digits are one state, shown only while there is a
@@ -39,7 +40,8 @@ function startCountdown(root) {
   let intervalId;
 
   const tick = () => {
-    const r = remaining(CONTENT.eventISO, new Date());
+    const now = new Date();
+    const r = remaining(CONTENT.eventISO, now);
 
     if (!r.valid) {
       section.hidden = true;
@@ -48,8 +50,10 @@ function startCountdown(root) {
     }
     if (r.passed) {
       showCounting(false);
-      passedNote.hidden = false;
-      clearInterval(intervalId);
+      const { passed: married } = remaining(CONTENT.marriedISO, now);
+      begunNote.hidden = married;
+      passedNote.hidden = !married;
+      if (married) clearInterval(intervalId);
       return;
     }
     for (const [unit, el] of cells) {

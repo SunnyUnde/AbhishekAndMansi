@@ -40,7 +40,7 @@ test("content.js exposes the required top level fields", () => {
   assert.equal(typeof CONTENT.siteUrl, "string");
   assert.equal(typeof CONTENT.strings, "object");
   assert.ok(CONTENT.strings !== null);
-  assert.deepEqual(Object.keys(CONTENT).sort(), ["eventISO", "haldiISO", "mapUrl", "siteUrl", "strings"]);
+  assert.deepEqual(Object.keys(CONTENT).sort(), ["eventISO", "haldiISO", "mapUrl", "marriedISO", "siteUrl", "strings"]);
   assert.equal(Object.isFrozen(CONTENT), true);
 });
 
@@ -48,8 +48,8 @@ test("content.js exposes the required top level fields", () => {
 // it faithfully. The offset is what makes the instant unambiguous, so an edit
 // that drops it, or that leaves a date the browser cannot parse, is the
 // failure mode worth catching here rather than on the day.
-test("eventISO and haldiISO are parseable instants carrying an explicit UTC offset", () => {
-  for (const name of ["eventISO", "haldiISO"]) {
+test("eventISO, haldiISO and marriedISO are parseable instants carrying an explicit UTC offset", () => {
+  for (const name of ["eventISO", "haldiISO", "marriedISO"]) {
     assert.match(
       CONTENT[name],
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/,
@@ -63,6 +63,11 @@ test("eventISO and haldiISO are parseable instants carrying an explicit UTC offs
 // Swapping the two would count to the wrong ceremony.
 test("the Haldi comes before the Vivah the countdown counts to", () => {
   assert.ok(Date.parse(CONTENT.haldiISO) < Date.parse(CONTENT.eventISO));
+});
+
+test("the thank you waits until the ceremony has had time to finish, the same day", () => {
+  const hours = (Date.parse(CONTENT.marriedISO) - Date.parse(CONTENT.eventISO)) / 3600e3;
+  assert.ok(hours >= 1 && hours < 11, `it comes ${hours} hours after the start`);
 });
 
 // Everything absolute on the page is built by joining a path onto siteUrl, so

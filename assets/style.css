@@ -285,7 +285,7 @@ html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
 .clock__l { display: block; font-size: 0.7rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--text-soft); margin-top: 0.35rem; }
 html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
-.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--accent); }
+.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--accent); text-wrap: balance; }
 
 /* The practical half of the invitation. The same paper as the cover,
    starting from the same watercolour edge, and bleeding to the edges of the

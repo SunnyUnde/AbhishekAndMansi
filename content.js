@@ -8,6 +8,9 @@ export const CONTENT = Object.freeze({
   // timezone.
   eventISO: "2026-12-31T12:35:00+05:30",
 
+  // When the page stops saying the ceremony is under way and thanks the guests.
+  marriedISO: "2026-12-31T15:00:00+05:30",
+
   // The Haldi start instant. Only the structured data reads it, as the
   // wedding's sub event; the page itself states the Haldi in words.
   haldiISO: "2026-12-30T16:00:00+05:30",
@@ -102,6 +105,10 @@ export const CONTENT = Object.freeze({
     "countdown.hours": { mr: "तास", en: "Hours" },
     "countdown.minutes": { mr: "मिनिटे", en: "Minutes" },
     "countdown.seconds": { mr: "सेकंद", en: "Seconds" },
+    "countdown.begun": {
+      mr: "शुभ मंगल सावधान! विवाह सोहळा सुरू झाला आहे.",
+      en: "The wedding ceremony has begun."
+    },
     "countdown.passed": {
       mr: "आमचा विवाह संपन्न झाला. आपल्या आशीर्वादाबद्दल मनःपूर्वक आभार.",
       en: "We are married. Thank you for all your blessings."
