@@ -157,13 +157,10 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
   user-select: none;
   -webkit-user-select: none;
 }
-/* The foot of the painting dissolves into the page's paper. */
 .hero__painting {
   display: block;
   width: 100%;
   height: 100%;
-  -webkit-mask-image: linear-gradient(#000 84%, transparent 99%);
-  mask-image: linear-gradient(#000 84%, transparent 99%);
 }
 .hero::before {
   content: "";
@@ -173,8 +170,8 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
   background: linear-gradient(rgba(9, 15, 52, 0.7), rgba(9, 15, 52, 0.56) 24%, rgba(9, 15, 52, 0.34) 34%, rgba(9, 15, 52, 0) 43%);
 }
 .ink { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-.edge { position: absolute; left: 0; width: 100%; height: calc(56 * var(--u)); pointer-events: none; }
-.hero .edge { bottom: calc(-12 * var(--u)); }
+.edge { position: absolute; left: 0; width: 100%; height: calc(160 * var(--u)); pointer-events: none; }
+.hero .edge { bottom: calc(-6 * var(--u)); }
 
 .hero__panel { position: absolute; z-index: 3; inset: calc(10 * var(--u)) 0 auto; pointer-events: none; }
 .hero__panel > *, .names > * {
@@ -306,11 +303,11 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
   isolation: isolate;
   overflow: clip;
   margin-inline: calc(var(--gutter) * -1);
-  padding: calc(72 * var(--u)) var(--gutter) 4rem;
+  padding: calc(88 * var(--u)) var(--gutter) 4rem;
   text-align: center;
   background: var(--cream);
 }
-.venue .edge { top: 0; }
+.venue .edge { top: 0; height: calc(70 * var(--u)); }
 .venue__inner { position: relative; z-index: 3; }
 
 .venue__name { font-family: var(--display); font-size: 1.75rem; line-height: 1.35; margin: 0;
@@ -318,17 +315,16 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
 .venue__address { color: var(--ink-soft); max-width: 26rem; margin: 0.4rem auto 1.75rem;
   text-wrap: balance; }
 
-/* A drop of gold. Pressing it, or arriving at it, lets ink out around it. */
+/* Pressing it, or arriving at it, lets ink out around it. */
 .cta {
   display: inline-block; text-decoration: none;
   color: var(--ink); font-size: 1.15rem; line-height: 1.4;
-  padding: 0.95rem 1.7rem;
-  border-radius: 52% 48% 46% 54% / 62% 58% 42% 38%;
-  background: radial-gradient(120% 160% at 30% 20%, var(--gold-hi), var(--gold));
-  box-shadow: 0 0 0 5px rgba(var(--gold-rgb), 0.22), 0 6px 14px rgba(90, 60, 10, 0.28);
-  transition: border-radius 0.7s cubic-bezier(0.3, 2.2, 0.4, 1), transform 0.2s;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: transform 0.2s;
 }
-.cta:active { transform: scale(0.95); border-radius: 44% 56% 58% 42% / 42% 46% 54% 58%; }
+.cta:active { transform: scale(0.97); }
 
 .foot { text-align: center; padding: 2.5rem var(--gutter) 3.5rem; color: var(--ink-soft);
   font-size: 0.9rem; }

@@ -33,9 +33,9 @@ export const CONTENT = Object.freeze({
     "nav.toggle": { mr: "English", en: "मराठी" },
     "nav.toggleLabel": { mr: "भाषा बदला", en: "Change language" },
 
-    // The cover. "श्री" and "Weds" are written the same in both languages, as
+    // The cover. "॥ श्री ॥" and "Weds" are written the same in both languages, as
     // on the printed invitation. The groom's name comes first.
-    "hero.blessing": { mr: "श्री", en: "श्री" },
+    "hero.blessing": { mr: "॥ श्री ॥", en: "॥ श्री ॥" },
     "hero.groom": { mr: "अभिषेक", en: "Abhishek" },
     "hero.weds": { mr: "Weds", en: "Weds" },
     "hero.bride": { mr: "मानसी", en: "Mansi" },

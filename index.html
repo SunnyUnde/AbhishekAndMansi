@@ -99,7 +99,7 @@
          srcset="images/wedding/painting-720.webp 720w, images/wedding/painting-1080.webp 1080w, images/wedding/painting-1442.webp 1442w"
          sizes="(min-width: 30rem) 30rem, 100vw">
     <div class="hero__panel">
-      <p class="hero__blessing" data-i18n="hero.blessing">श्री</p>
+      <p class="hero__blessing" data-i18n="hero.blessing">॥ श्री ॥</p>
       <h1 id="hero-names" class="names">
         <span class="names__one" data-i18n="hero.groom">अभिषेक</span>
         <span class="names__amp" data-i18n="hero.weds">Weds</span>
@@ -108,17 +108,20 @@
       <p class="hero__event" data-i18n="hero.haldi">हळद: बुधवार, 30 डिसेंबर 2026</p>
       <p class="hero__event" data-i18n="hero.vivah">विवाह: गुरुवार, 31 डिसेंबर 2026, दुपारी 12:35</p>
     </div>
-    <!-- The watercolour edge: three washes of the page's own paper with a torn
-         outline. The venue reuses it. -->
-    <svg class="edge" viewBox="0 0 390 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <!-- The painting melts into the page's paper along a soft curve: a blurred
+         wash first, then the watercolour edge with its torn outline. The venue
+         reuses the outline. -->
+    <svg class="edge" viewBox="0 0 390 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <filter id="edge-melt" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="17"/></filter>
       <filter id="edge-bleed" x="-5%" y="-40%" width="110%" height="180%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="4" seed="7"/>
         <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <path filter="url(#edge-melt)" fill="#f3e9d2" d="M-80 92C-40 92 20 62 95 62S240 104 305 104S430 80 470 80V260H-80Z"/>
       <g id="edge-art" filter="url(#edge-bleed)" fill="#f3e9d2">
-        <path opacity=".4" d="M-20 20C30 4 66 28 112 15s74-9 112 3 62-11 104-4 58 2 82-4V80H-20Z"/>
-        <path opacity=".65" d="M-20 27c42 9 70-12 116-5s66 12 108 1 72 6 110 1 62-12 96-4V80H-20Z"/>
-        <path stroke="#b98f4a" stroke-opacity=".45" stroke-width="1.6" d="M-20 34c36-12 72 5 112-2s60-11 104-1 76 5 112-4 70 9 102 0V80H-20Z"/>
+        <path opacity=".4" d="M-20 114C20 100 60 92 100 94S230 130 300 130S390 112 410 106V190H-20Z"/>
+        <path opacity=".65" d="M-20 122C20 108 60 100 100 102S230 138 300 138S390 120 410 114V190H-20Z"/>
+        <path stroke="#b98f4a" stroke-opacity=".45" stroke-width="1.6" d="M-20 130C20 116 60 108 100 110S230 146 300 146S390 128 410 122V190H-20Z"/>
       </g>
     </svg>
   </section>
@@ -171,7 +174,7 @@
     <!-- The block a guest comes back to on the day, on the same cream paper
          and under the same watercolour edge as the cover. Both ceremonies are
          at the same lawn, so there is one address and one map button. -->
-    <svg class="edge" viewBox="0 0 390 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#edge-art"/></svg>
+    <svg class="edge" viewBox="0 90 390 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#edge-art"/></svg>
     <div class="venue__inner">
       <h2 id="events-heading" class="section__title" data-i18n="events.heading">कार्यक्रम</h2>
       <ul class="events">

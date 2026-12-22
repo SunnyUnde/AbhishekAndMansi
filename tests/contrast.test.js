@@ -57,7 +57,6 @@ const cream = channels("cream");
 const paperHi = channels("paper-hi");
 const paperLo = channels("paper-lo");
 const lotus = channels("lotus");
-const goldHi = channels("gold-hi");
 const ultramarine = channels("ultramarine");
 const WHITE = [255, 255, 255];
 const ink = channels("ink");
@@ -85,8 +84,7 @@ const PAIRS = [
   ["the passed note on a gold dust dot", lotus, dustGold],
   ["the passed note on an ink dust dot", lotus, dustInk],
   ["the language toggle", WHITE, ultramarine],
-  ["the map button (lightest stop)", ink, goldHi],
-  ["the map button (darkest stop)", ink, gold]
+  ["the map button", ink, gold]
 ];
 
 test("every text carrying pair measures at least 4.5:1", () => {
