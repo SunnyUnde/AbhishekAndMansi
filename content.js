@@ -62,7 +62,7 @@ export const CONTENT = Object.freeze({
       en: "Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||"
     },
     "invocation.blessing": {
-      mr: "श्री कानिफनाथ महाराजांचा शुभ आशिर्वाद सह.",
+      mr: "श्री कानिफनाथ महाराजांचा शुभ आशीर्वाद सह.",
       en: "With the blessings of Shri Kanifnath Maharaj."
     },
 
@@ -95,9 +95,9 @@ export const CONTENT = Object.freeze({
       mr: "आम्हा दोघांनाही खूप आनंद होत आहे की तुम्ही आमच्या आयुष्यातील या सर्वात खास आणि आनंदी दिवसाचे साक्षीदार होत आहात. साखरपुड्यापासून तुमच्या सगळ्यांकडून मिळालेलं प्रेम, आशीर्वाद आणि आपुलकी पाहून आम्ही खरोखरच भारावून गेलो आहोत. या गोड भावनांनी आमच्या मनात एक वेगळीच जागा घेतली आहे. तुमच्या या प्रेमाबद्दल आणि आपुलकीबद्दल आम्हा दोघांकडून मनापासून खूप खूप धन्यवाद! आता आमच्या लग्नाच्या सोहळ्यातही तुमची साथ आणि आशीर्वाद मिळावेत, याची आम्ही आतुरतेने वाट पाहत आहोत.",
       en: "We are both so happy that you will be with us to witness the most special and joyful day of our lives. Since the engagement, the love, blessings and warmth you have all shown us have truly overwhelmed us, and these feelings have found a place of their own in our hearts. From both of us, thank you, with all our hearts, for your love and affection! Now we look forward eagerly to having you with us, and to your blessings, at our wedding too."
     },
-    "note.sign": { mr: "तुमचेच, वधू आणि वर", en: "Yours, the bride and groom" },
+    "note.sign": { mr: "तुमचेच, वर आणि वधू", en: "Yours, the groom and bride" },
 
-    "countdown.heading": { mr: "उलटी गिनती सुरू झाली", en: "The Countdown Begins" },
+    "countdown.heading": { mr: "उलटी गणती सुरू झाली", en: "The Countdown Begins" },
     "countdown.days": { mr: "दिवस", en: "Days" },
     "countdown.hours": { mr: "तास", en: "Hours" },
     "countdown.minutes": { mr: "मिनिटे", en: "Minutes" },
