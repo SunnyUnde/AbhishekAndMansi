@@ -31,6 +31,10 @@ export const NAMED = 1.1;    // the names turn from ink on paper to white on the
 const SAMPLE = 20, SLOW_MS = 50;
 export const tooSlow = (gaps) => gaps.length === SAMPLE && gaps.reduce((a, b) => a + b, 0) / SAMPLE > SLOW_MS;
 
+// The painting stays hidden until the canvas is surely on screen over it. Safari shows a new canvas a
+// few frames late, and the finished painting flashed through the gap.
+export const ON_SCREEN = 0.3;
+
 const STEP = 1 / 60;
 const PRESSURE_ITERATIONS = 18;
 const ULTRA = [0.11, 0.19, 0.62], GOLD = [0.80, 0.58, 0.17], PINK = [0.86, 0.36, 0.55], SKY = [0.25, 0.48, 0.95];
@@ -400,7 +404,7 @@ export function playInk(root, view) {
   function finish() {
     time = Math.max(time, DONE);
     clearAll();
-    hero.classList.remove("is-paper");
+    hero.classList.remove("is-blank", "is-paper");
   }
 
   function frame(now) {
@@ -414,6 +418,7 @@ export function playInk(root, view) {
     const revealing = time < DONE;
     time += dt;
     const simDt = Math.min(dt, 1 / 30);
+    if (time >= ON_SCREEN) hero.classList.remove("is-blank");
     if (time >= NAMED) hero.classList.remove("is-paper");
     if (revealing && time >= DONE) finish();
     if (time < DONE) choreograph(time, simDt);
@@ -523,7 +528,6 @@ export function playInk(root, view) {
     wash = image(small);
     mount(hero);
     draw();
-    hero.classList.remove("is-blank");
     listen();
     wake();
   }).catch((err) => fail(err.message));

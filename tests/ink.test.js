@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { DONE, NAMED, tooSlow, playInk } from "../assets/ink.js";
+import { DONE, NAMED, ON_SCREEN, tooSlow, playInk } from "../assets/ink.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const html = read("index.html");
@@ -38,6 +38,12 @@ test("the mask has the painting's proportions, so it covers the figures it was d
 test("the names turn white before the reveal ends, and it ends inside four seconds", () => {
   assert.ok(NAMED < DONE);
   assert.ok(DONE <= 4);
+});
+
+test("the painting is uncovered after the canvas is up and before the names need it", () => {
+  assert.ok(ON_SCREEN > 0.1 && ON_SCREEN < NAMED);
+  assert.match(ink, /if \(time >= ON_SCREEN\) hero\.classList\.remove\("is-blank"\)/);
+  assert.match(ink, /function finish\(\) \{[^}]*remove\("is-blank", "is-paper"\)/, "skipping the reveal would strand a blank cover");
 });
 
 test("a phone under 20 frames a second is too slow, judged only on a full sample", () => {

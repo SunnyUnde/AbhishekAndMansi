@@ -21,15 +21,25 @@
   --ink-soft: #464d7a;
   --ultramarine: #14236b;
 
-  --display: "Rozha One", "Noto Serif Devanagari", serif;
+  --display: "Rozha One", serif;
   --script: "Great Vibes", cursive;
-  --body: "Noto Serif Devanagari", Georgia, serif;
+  /* A calligraphic book face drawn for Marathi, with its own Latin. It has one
+     weight, so nothing set in it may ask for bold: size and colour do that. */
+  --body: "Tiro Devanagari Marathi", Georgia, serif;
 
   --gutter: 1.25rem;
   /* One phone wide column at every size. --u is one pixel of a 390px phone,
      so the cover scales as a whole. */
   --column: 30rem;
   --u: calc(min(100vw, var(--column)) / 390);
+}
+
+/* English has its own pair: Rozha One is drawn for Devanagari and its Latin is
+   heavy. The Marathi faces stay behind them for "श्री" and the toggle, which
+   are Devanagari in both languages. */
+:root[lang="en"] {
+  --display: "Playfair Display", "Rozha One", serif;
+  --body: "EB Garamond", "Tiro Devanagari Marathi", Georgia, serif;
 }
 
 /* On a 360px phone the wider gutter wraps the English date. */
@@ -39,7 +49,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; background: var(--ultramarine); }
+/* "only" tells a browser that darkens pages by itself to leave this one alone:
+   it would turn the paper brown and leave the painting's torn edge pale. */
+html { color-scheme: only light; -webkit-text-size-adjust: 100%; background: var(--ultramarine); }
 
 body {
   position: relative;
@@ -47,17 +59,19 @@ body {
   max-width: var(--column);
   margin: 0 auto;
   overflow-x: clip;
-  /* Set explicitly so a dark mode browser cannot invert the invitation. */
   background: var(--cream);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.7;
 }
 
 /* Devanagari needs more leading and a slightly larger size than Latin at
    the same nominal point size. */
 html[lang="mr"] body { line-height: 1.9; }
+/* Garamond is small on its body, so it is set larger to read the same size. */
+html[lang="en"] body { font-size: 1.1875rem; }
+html[lang="en"] .hero__event { font-size: max(0.85rem, calc(16.5 * var(--u))); }
 
 /* The hidden attribute means hidden, whatever display a class asks for. */
 [hidden] { display: none !important; }
@@ -172,9 +186,12 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
 .hero__blessing { font: calc(23 * var(--u))/1.35 var(--display); margin: 0; }
 .names { margin: 0; font: 400 calc(53 * var(--u))/1.2 var(--display); }
 .names__one { display: block; }
+/* Playfair's capitals are shorter than its b, h and k, so the A of Abhishek
+   looked small. Devanagari has no capitals and is left alone. */
+html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
 .names__amp { display: block; font: calc(36 * var(--u))/1 var(--script); margin: calc(-5 * var(--u)) 0 calc(-1 * var(--u)); }
 /* The facts a guest is here for. The ceremonies section carries the detail. */
-.hero__event { margin: 0; font-size: max(0.78rem, calc(14 * var(--u))); font-weight: 700; line-height: 1.75; text-wrap: balance; }
+.hero__event { margin: 0; font-size: max(0.82rem, calc(15.5 * var(--u))); line-height: 1.65; -webkit-text-stroke: 0.025em; text-wrap: balance; }
 
 /* While there is paper behind them the names and dates are ink on paper, so
    they are readable from the first moment however slowly the painting comes. */
@@ -188,7 +205,7 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
    because two lines of matras at this size close up. Each line is its own
    block, so the verse breaks where the verse breaks. */
 .shloka {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.95;
   color: var(--ink-soft);
   max-width: 24rem;
@@ -238,11 +255,11 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
    measure for every paragraph of running text on the page. */
 .invocation, .welcome, .note { text-align: center; }
 .invocation__om { color: var(--lotus);
-  font-size: 1.15rem; letter-spacing: 0.06em; margin: 0 0 1rem; }
+  font-size: 1.4rem; margin: 0 0 1rem; }
 .lead { margin: 0; text-wrap: pretty; }
 .lead + .lead { margin-top: 1.25rem; }
-.lead--strong { color: var(--ink); font-size: 1.1rem; }
-.note__sign { color: var(--lotus); margin: 1.25rem 0 0; }
+.lead--strong { font-size: 1.3rem; line-height: 1.7; text-wrap: balance; }
+.note__sign { color: var(--lotus); font-size: 1.2rem; margin: 1.25rem 0 0; }
 
 /* Two ceremony cards, side by side where they fit and stacked on a narrow
    phone. Same paper as the countdown chips. */
@@ -254,7 +271,7 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
   border-radius: 2px;
   padding: 1rem 1.1rem;
 }
-.events__name { font-size: 1.25rem; font-weight: 600; color: var(--lotus); margin: 0 0 0.35rem; }
+.events__name { font: 400 1.4rem/1.5 var(--display); color: var(--lotus); margin: 0 0 0.35rem; }
 .events__when { margin: 0; color: var(--ink); }
 .events__where { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
 
@@ -304,7 +321,7 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
 /* A drop of gold. Pressing it, or arriving at it, lets ink out around it. */
 .cta {
   display: inline-block; text-decoration: none;
-  color: var(--ink); font-size: 1.05rem; font-weight: 700; line-height: 1.4;
+  color: var(--ink); font-size: 1.15rem; line-height: 1.4;
   padding: 0.95rem 1.7rem;
   border-radius: 52% 48% 46% 54% / 62% 58% 42% 38%;
   background: radial-gradient(120% 160% at 30% 20%, var(--gold-hi), var(--gold));
