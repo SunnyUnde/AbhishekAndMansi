@@ -97,7 +97,7 @@ export const CONTENT = Object.freeze({
     },
     "note.sign": { mr: "तुमचेच, वर आणि वधू", en: "Yours, the groom and bride" },
 
-    "countdown.heading": { mr: "उलटी गणती सुरू झाली", en: "The Countdown Begins" },
+    "countdown.heading": { mr: "किती वेळ राहिला", en: "The Countdown Begins" },
     "countdown.days": { mr: "दिवस", en: "Days" },
     "countdown.hours": { mr: "तास", en: "Hours" },
     "countdown.minutes": { mr: "मिनिटे", en: "Minutes" },
