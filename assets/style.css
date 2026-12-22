@@ -1,50 +1,52 @@
-/* Soft romantic, executed with restraint. Palette lives here only, so the
-   whole look can be retuned from the :root block.
-
-   Two hues and nothing else: blush on cream. A sage token used to sit here and
-   was spent on exactly one line of text, so it was a name the page never
-   earned. Deleted rather than invented a job for. */
+/* The palette of the Radha and Krishna painting on the cover: ink blue and
+   antique gold on cream paper, with lotus pink as the accent. It lives here
+   only, so the whole look can be retuned from the :root block. */
 :root {
-  /* Blush and ink are kept as channels, and the colour is derived from them,
+  /* Gold and ink are kept as channels, and the colour is derived from them,
      so the printed devices below can ask for the same hue at a chosen alpha
      without a second copy of the hex drifting away from the first. */
-  --blush-rgb: 217, 155, 144;
-  --ink-rgb: 58, 51, 47;
+  --gold-rgb: 196, 147, 63;
+  --ink-rgb: 27, 37, 95;
 
-  --cream: #fdf8f4;
-  /* Paper is not one flat tone. These two sit either side of cream and give
-     the card and the countdown chips a faint top to bottom grade. Both are
-     within a hair of cream, so nothing printed on them loses contrast. */
-  --paper-hi: #fffcfa;
-  --paper-lo: #faf2ed;
-  --blush: rgb(var(--blush-rgb));
-  --blush-soft: #f1ddd8;
-  --blush-text: #a94b3a;
+  /* The same cream as the paper in assets/ink.js and the watercolour edge. */
+  --cream: #f3e9d2;
+  /* These two sit either side of cream and give the ceremony cards and the
+     countdown chips a faint top to bottom grade. */
+  --paper-hi: #fbf4e2;
+  --paper-lo: #efe3c8;
+  --gold: rgb(var(--gold-rgb));
+  --gold-hi: #ffe9a8;
+  --lotus: #8f2a50;
   --ink: rgb(var(--ink-rgb));
-  --ink-soft: #665a53;
-  --rule: #e4d5ce;
+  --ink-soft: #464d7a;
+  --ultramarine: #14236b;
 
-  --display: "Cormorant Garamond", Georgia, serif;
-  --body: "Karla", system-ui, sans-serif;
-  --devanagari: "Noto Serif Devanagari", serif;
+  --display: "Rozha One", "Noto Serif Devanagari", serif;
+  --script: "Great Vibes", cursive;
+  --body: "Noto Serif Devanagari", Georgia, serif;
 
   --gutter: 1.25rem;
-  --measure: 34rem;
+  /* One phone wide column at every size. --u is one pixel of a 390px phone,
+     so the cover scales as a whole. */
+  --column: 30rem;
+  --u: calc(min(100vw, var(--column)) / 390);
 }
 
-/* On a 360px phone the old 1.25rem gutter plus the card's own 1.5rem padding
-   spent 44px a side on nothing, which is what forced the English date to wrap.
-   Narrow both below 27rem and the date fits on one line at full size. */
+/* On a 360px phone the wider gutter wraps the English date. */
 @media (max-width: 27rem) {
   :root { --gutter: 1rem; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--ultramarine); }
 
 body {
-  margin: 0;
+  position: relative;
+  isolation: isolate;
+  max-width: var(--column);
+  margin: 0 auto;
+  overflow-x: clip;
   /* Set explicitly so a dark mode browser cannot invert the invitation. */
   background: var(--cream);
   color: var(--ink);
@@ -55,24 +57,7 @@ body {
 
 /* Devanagari needs more leading and a slightly larger size than Latin at
    the same nominal point size. */
-html[lang="mr"] body { font-family: var(--devanagari); line-height: 1.9; }
-/* At display size the matras need room, but 1.9 would tear the two names
-   apart. This is the one place Devanagari gets tighter leading than the body. */
-html[lang="mr"] .names { line-height: 1.32; }
-
-/* Every element that opts into --display, which has no Devanagari coverage,
-   has to opt back out in Marathi. One list, so a new display face rule is one
-   selector away from being covered.
-
-   .clock__n is deliberately absent and must stay absent. The counter shows
-   Latin numerals in both languages, sitting beside the Devanagari date. The
-   family chose that mix on purpose. It is not a defect to tidy up. */
-html[lang="mr"] .names,
-html[lang="mr"] .shloka,
-html[lang="mr"] .hero__date,
-html[lang="mr"] .section__title,
-html[lang="mr"] .countdown__passed,
-html[lang="mr"] .venue__name { font-family: var(--devanagari); }
+html[lang="mr"] body { line-height: 1.9; }
 
 /* The hidden attribute means hidden, whatever display a class asks for. */
 [hidden] { display: none !important; }
@@ -82,42 +67,38 @@ html[lang="mr"] .venue__name { font-family: var(--devanagari); }
    rather than as texture. It sits behind everything at z-index -1 and takes
    no pointer events, so it cannot come between a guest and the map link. The
    worst case a dot can do to a text pair is measured, not assumed, by
-   tests/contrast.test.js, which reads these alphas back out of this rule:
-   the darkest dot centre puts body text at 5.49:1 and the passed note, the
-   faintest pair on the page, at 4.61:1. The floor is 4.5:1. */
+   tests/contrast.test.js, which reads these alphas back out of this rule.
+   The floor is 4.5:1. */
 .dust {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background-image:
-    radial-gradient(circle at 50% 50%, rgba(var(--blush-rgb), 0.16) 0.5px, rgba(var(--blush-rgb), 0) 1.5px),
+    radial-gradient(circle at 50% 50%, rgba(var(--gold-rgb), 0.16) 0.5px, rgba(var(--gold-rgb), 0) 1.5px),
     radial-gradient(circle at 50% 50%, rgba(var(--ink-rgb), 0.08) 0.5px, rgba(var(--ink-rgb), 0) 1.4px);
   background-size: 26px 26px, 41px 37px;
   background-position: 0 0, 13px 9px;
 }
 
-.bar {
-  display: flex;
-  justify-content: flex-end;
-  padding: 0.75rem var(--gutter);
-}
+/* Laid over the top corner of the painting, on its own dark ground so it reads
+   the same over paper, ink and paint. */
+.bar { position: absolute; z-index: 4; top: 0.6rem; right: 0.6rem; }
 
 .toggle {
-  border: 1px solid var(--rule);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 999px;
-  background: transparent;
-  color: var(--ink-soft);
+  background: var(--ultramarine);
+  color: #fff;
   font: inherit;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  padding: 0.35rem 0.8rem;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
 }
-.toggle:hover, .toggle:focus-visible { background: var(--blush-soft); color: var(--ink); }
+.toggle:focus-visible, .cta:focus-visible { outline: 3px solid var(--lotus); outline-offset: 3px; }
 
-main { max-width: 64rem; margin: 0 auto; padding: 0 var(--gutter); }
+main { padding: 0 var(--gutter); }
 
 /* Spacing is hierarchy here, so each section states its own rather than
    sharing one rhythm that made the page read as a single flat wall. */
@@ -125,8 +106,7 @@ section { padding: 3rem 0; }
 
 /* A quiet label, not a banner. Headings sit below the content they introduce
    in size, because on an invitation the venue name matters and the word
-   "Venue" does not. Sentence case in both scripts: uppercase plus 0.08em
-   tracking in Cormorant broke "Counting down to the day" into two awkward
+   "Venue" does not. Sentence case in both scripts: tracked uppercase once broke "Counting down to the day" into two awkward
    centred lines on a 390px phone, and Devanagari has no uppercase to match it
    with anyway. */
 .section__title {
@@ -134,209 +114,154 @@ section { padding: 3rem 0; }
   font-weight: 400;
   font-size: 1.2rem;
   letter-spacing: 0.01em;
-  color: var(--ink-soft);
+  color: var(--ink);
   text-align: center;
   margin: 0 0 1.5rem;
 }
-/* A printed rule fades at its ends rather than stopping dead, which is what
-   made the old hairline read as a border on a box. The gradient runs out to
-   both sides under a centred title, and out to the right only under the left
-   aligned one in the venue band, so the device follows the alignment instead
-   of fighting it. */
+/* A printed rule fades at its ends rather than stopping dead. */
 .section__title::after {
   content: "";
   display: block;
   width: 3.25rem;
   height: 1px;
   background: linear-gradient(90deg,
-    rgba(var(--blush-rgb), 0), var(--blush) 50%, rgba(var(--blush-rgb), 0));
+    rgba(var(--gold-rgb), 0), var(--gold) 50%, rgba(var(--gold-rgb), 0));
   margin: 0.55rem auto 0;
 }
 html[lang="mr"] .section__title { font-size: 1.3rem; }
 
-/* The card. No photograph, so the hero is the patrika: one ruled panel of
-   paper, double ruled the way a printed one is, carrying the whole
-   invitation. It is also what the envelope opens to reveal. */
-.hero { padding: 1.25rem 0 0; text-align: center; }
-
-/* Deckled, the way a torn sheet of cotton paper is: thirty two points, each
-   pulled 1px to 6px into the sheet, so no edge is quite straight and no
-   corner is quite square. The wobble is in pixels rather than percent on
-   purpose. A percent of a 600px tall panel is a gouge on a phone and a
-   scratch on a desktop, and the frame below would have to clear the worst
-   case of both. Two facts about clip-path drove the rest of this rule. It
-   clips away any border and any border-radius the element has, so both are
-   gone and the frame below is now the only frame. And it clips the box
-   itself, so the shadow has to come from drop-shadow filters, which follow
-   the torn silhouette, rather than box-shadow, which would be cut off. */
-.hero__panel {
-  --frame: 0.8rem;
+/* The cover: the painting, a night sky laid over its upper half, the ink, and
+   the names over all of it. The canvas is added by assets/ink.js and takes no
+   pointer events, so the page always scrolls under a finger. */
+.hero {
   position: relative;
-  max-width: var(--measure);
-  margin: 0 auto;
-  background: linear-gradient(180deg, var(--paper-hi), var(--cream) 45%, var(--paper-lo));
-  padding: 2.75rem 1.5rem 2.5rem;
-  clip-path: polygon(
-    0% 5px, 12% 1px, 25% 6px, 37% 2px, 50% 6px, 62% 3px, 75% 5px, 88% 1px, 100% 5px,
-    calc(100% - 4px) 12%, calc(100% - 1px) 25%, calc(100% - 5px) 38%, calc(100% - 2px) 50%,
-    calc(100% - 6px) 62%, calc(100% - 1px) 75%, calc(100% - 4px) 88%,
-    100% calc(100% - 5px), 88% calc(100% - 1px), 75% calc(100% - 6px), 62% calc(100% - 2px),
-    50% calc(100% - 6px), 37% calc(100% - 3px), 25% calc(100% - 5px), 12% calc(100% - 1px),
-    0% calc(100% - 5px),
-    5px 88%, 1px 75%, 6px 62%, 2px 50%, 5px 38%, 3px 25%, 5px 12%
-  );
-  filter:
-    drop-shadow(0 1px 1px rgba(var(--ink-rgb), 0.07))
-    drop-shadow(0 10px 20px rgba(var(--ink-rgb), 0.06));
+  isolation: isolate;
+  aspect-ratio: 1442 / 2516;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
 }
-/* Narrower padding leaves less room for the frame, so the frame narrows with
-   it rather than landing on the text. */
-@media (max-width: 27rem) { .hero__panel { padding-inline: 1.15rem; --frame: 0.6rem; } }
-
-/* The double rule a printed patrika carries: a firm line following the torn
-   edge and a ghost of one just inside it. Both clear the deepest point the
-   deckle reaches, which is 6px, at every width. */
-.hero__panel::before,
-.hero__panel::after {
+/* The foot of the painting dissolves into the page's paper. */
+.hero__painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 99%);
+  mask-image: linear-gradient(#000 84%, transparent 99%);
+}
+.hero::before {
   content: "";
   position: absolute;
-  pointer-events: none;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(9, 15, 52, 0.7), rgba(9, 15, 52, 0.56) 24%, rgba(9, 15, 52, 0.34) 34%, rgba(9, 15, 52, 0) 43%);
 }
-.hero__panel::before {
-  inset: var(--frame);
-  border: 1px solid rgba(var(--blush-rgb), 0.45);
-}
-.hero__panel::after {
-  inset: calc(var(--frame) * 1.5);
-  border: 1px solid rgba(var(--blush-rgb), 0.18);
-}
+.ink { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.edge { position: absolute; left: 0; width: 100%; height: calc(56 * var(--u)); pointer-events: none; }
+.hero .edge { bottom: calc(-12 * var(--u)); }
 
-.hero__blessing { font-family: var(--devanagari); color: var(--blush-text);
-  letter-spacing: 0.2em; margin: 0 0 0.75rem; }
+.hero__panel { position: absolute; z-index: 3; inset: calc(10 * var(--u)) 0 auto; pointer-events: none; }
+.hero__panel > *, .names > * {
+  color: #fff;
+  text-shadow: 0.05em 0.07em 0 rgba(20, 16, 48, 0.92), 0 0 0.5em rgba(10, 12, 40, 0.75);
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+.hero__panel .hero__blessing, .names .names__amp { color: var(--gold-hi); }
+.hero__blessing { font: calc(23 * var(--u))/1.35 var(--display); margin: 0; }
+.names { margin: 0; font: 400 calc(53 * var(--u))/1.2 var(--display); }
+.names__one { display: block; }
+.names__amp { display: block; font: calc(36 * var(--u))/1 var(--script); margin: calc(-5 * var(--u)) 0 calc(-1 * var(--u)); }
+/* The facts a guest is here for. The ceremonies section carries the detail. */
+.hero__event { margin: 0; font-size: max(0.78rem, calc(14 * var(--u))); font-weight: 700; line-height: 1.75; text-wrap: balance; }
 
-/* The shloka that finishes the invocation. It sits directly above names set at
-   84px, so it is the quietest text on the card: the muted ink tier rather than
-   the accent, which stays with ॥ श्री ॥ so the mark leads and the verse
-   follows. No tracking at all, because Devanagari takes none, and leading well
-   past the body's, because two lines of matras at this size close up. Each
-   line is its own block, so the verse breaks where the verse breaks, and the
-   measure is narrow enough that the block never spreads out under the names on
-   a desktop. */
+/* While there is paper behind them the names and dates are ink on paper, so
+   they are readable from the first moment however slowly the painting comes. */
+.hero.is-paper .hero__panel > *, .hero.is-paper .names > * {
+  color: var(--ink);
+  text-shadow: 0 0 0.5em var(--cream), 0 0 0.2em var(--cream);
+}
+.hero.is-blank .hero__painting, .hero.is-blank::before { visibility: hidden; }
+
+/* The quietest text in the invocation, with leading well past the body's,
+   because two lines of matras at this size close up. Each line is its own
+   block, so the verse breaks where the verse breaks. */
 .shloka {
-  font-family: var(--display);
-  font-style: italic;
-  font-size: clamp(0.8rem, 3.6vw, 0.95rem);
-  line-height: 1.6;
+  font-size: 0.95rem;
+  line-height: 1.95;
   color: var(--ink-soft);
   max-width: 24rem;
   margin: 0 auto 1.6rem;
 }
-/* Latin standing in a Devanagari slot: italic Cormorant reads as sound being
-   recited rather than as an English sentence someone forgot to translate. The
-   transliteration is the longer of the two settings and the only one that can
-   run out of room, which is why it alone steps down with the viewport and is
-   balanced: on a 320px phone its second line needs 244px of a 236px column,
-   so it breaks, and balanced it breaks near the middle of the line rather
-   than dropping "Sarvada ||" on a line of its own. */
+/* The transliteration is the longer of the two settings and breaks on a 320px
+   phone; balanced, it does not drop "Sarvada ||" on a line of its own. */
 .shloka__line { display: block; text-wrap: balance; }
-/* Devanagari has room to spare at every width, so it is set flat at the size
-   the verse wants, 15.2px against names of 48px on the narrowest phone. */
-html[lang="mr"] .shloka {
-  font-style: normal;
-  font-size: 0.95rem;
-  line-height: 1.95;
-}
 
-/* Two first names and a conjunction are now almost the entire hero, so they
-   are sized to carry it. First names alone take far more scale than a full
-   name with a surname could, and the conjunction gets real air around it
-   rather than being squeezed between two crowded lines. */
-.names { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.05; }
-.names__one { display: block; font-size: clamp(3rem, 15vw, 5.25rem); }
-.names__amp { display: block; font-size: 1.05rem; font-style: italic; color: var(--blush-text);
-  letter-spacing: 0.25em; margin: 0.7rem 0 0.6rem; }
-html[lang="mr"] .names__amp { font-style: normal; letter-spacing: 0.12em; }
-
-/* Was the one user of the deleted sage token. Repointed to the blush accent,
-   which still reads as its own tier: it is the only accent coloured line
-   between the names and the date. */
-.hero__occasion { color: var(--blush-text); letter-spacing: 0.18em; text-transform: uppercase;
-  font-size: 0.8rem; margin: 1.5rem 0 0; }
-html[lang="mr"] .hero__occasion { text-transform: none; letter-spacing: 0.04em; font-size: 0.95rem; }
-
-/* The trace, in place of the plain 4rem hairline that used to sit here: a
-   printed rule that fades out at both ends and carries both of them on the
+/* The trace, between the cover and the invocation: a printed rule that fades out at both ends and carries both of them on the
    way across. She reads electrical and computer science, he is a doctor, and
    both of those are waveforms, so her sine runs the first half of the line
    and settles into his single beat in the second. Two signals, one line,
-   which is the other thing this card is about. No stethoscope, no circuit,
+   which is the other thing this page is about. No stethoscope, no circuit,
    no text. */
 .ornament {
   display: block;
   width: min(17.5rem, 80%);
   height: auto;
-  margin: 1.6rem auto;
+  margin: 0 auto 1.6rem;
 }
 /* The fade lives in the stroke, so the rule reads as one line that happens to
    wave and then beat rather than as two symbols dropped between three rules. */
-.ornament stop { stop-color: var(--blush); }
+.ornament stop { stop-color: var(--gold); }
 .ornament path {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   /* One draw, left to right, and then it is a printed line for the rest of
-     the visit. The delay lets the envelope get out of the way first, so the
-     page has one moment of motion rather than two competing ones. The resting
+     the visit. The delay lets the ink on the cover settle first, so the page has
+     one moment of motion rather than two competing ones. The resting
      state is the finished line and the animation borrows its own start from
      backwards fill, so a browser that runs no animation at all shows the
      trace complete rather than showing nothing. Still 1.6s after the wave
      was added: the line only grew from 373 units to 389, so the pen speed
      this duration was tuned to is within a twentieth of what it was. */
   stroke-dasharray: 100;
-  animation: trace-draw 1.6s cubic-bezier(0.45, 0, 0.3, 1) 1.5s backwards;
+  animation: trace-draw 1.6s cubic-bezier(0.45, 0, 0.3, 1) 3.4s backwards;
 }
 @keyframes trace-draw {
   from { stroke-dashoffset: 100; }
   to { stroke-dashoffset: 0; }
 }
 
-/* The one moment of scale below the names. The date is the fact a guest is
-   actually here for, and it is several steps larger than any heading on the
-   page. No tracking and no caps, because the same rule has to carry
-   "शनिवार, २४ ऑक्टोबर २०२६" in Noto Serif Devanagari, which takes neither. */
-.hero__date {
-  font-family: var(--display);
-  font-size: clamp(1.5rem, 7.2vw, 2.875rem);
-  line-height: 1.1;
-  text-wrap: balance;
-  margin: 0;
-}
-html[lang="mr"] .hero__date { font-size: clamp(1.75rem, 7vw, 2.75rem); line-height: 1.45; }
+/* The invocation and the welcome are centred prose under the cover. One
+   measure for every paragraph of running text on the page. */
+.invocation, .welcome, .note { text-align: center; }
+.invocation__om { color: var(--lotus);
+  font-size: 1.15rem; letter-spacing: 0.06em; margin: 0 0 1rem; }
+.lead { margin: 0; text-wrap: pretty; }
+.lead + .lead { margin-top: 1.25rem; }
+.lead--strong { color: var(--ink); font-size: 1.1rem; }
+.note__sign { color: var(--lotus); margin: 1.25rem 0 0; }
 
-.hero__time { color: var(--ink); margin: 0.85rem 0 0; font-size: 1.05rem; }
-.hero__where { color: var(--ink-soft); margin: 0.35rem 0 0; font-size: 0.95rem; }
-
-/* The warm line closes the card rather than opening it, so the names get the
-   top of the panel instead of a paragraph. */
-.hero__invite {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  max-width: 26rem;
-  text-wrap: balance;
-  margin: 2rem auto 0;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+/* Two ceremony cards, side by side where they fit and stacked on a narrow
+   phone. Same paper as the countdown chips. */
+.events { list-style: none; padding: 0; margin: 0 0 2rem;
+  display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.events__card {
+  background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo));
+  border: 1px solid rgba(var(--gold-rgb), 0.38);
+  border-radius: 2px;
+  padding: 1rem 1.1rem;
 }
+.events__name { font-size: 1.25rem; font-weight: 600; color: var(--lotus); margin: 0 0 0.35rem; }
+.events__when { margin: 0; color: var(--ink); }
+.events__where { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
 
 .countdown { text-align: center; padding: 3.25rem 0; }
 .clock { list-style: none; display: flex; justify-content: center; flex-wrap: wrap;
   gap: 0.75rem; padding: 0; margin: 0; }
-/* Four small printed cards, not four pieces of interface. The soft blush pill
-   with its 0.75rem radius was the one place the page looked like an app, so
-   it is now the same paper as the hero: a faint vertical grade, a blush
-   hairline, a 2px corner, and a shadow close enough to the sheet to read as
-   a card resting on the page rather than a button floating over it. */
+/* Four small printed cards, not four pieces of interface. */
 /* The 4.5rem floor and the 0.5rem padding are load bearing, not taste: four
    chips, three 12px gaps and these numbers come to 324px, which is the last
    thing that fits across a 360px phone in Marathi. A wider chip drops the
@@ -344,7 +269,7 @@ html[lang="mr"] .hero__date { font-size: clamp(1.75rem, 7vw, 2.75rem); line-heig
 .clock li {
   min-width: 4.5rem;
   background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo));
-  border: 1px solid rgba(var(--blush-rgb), 0.38);
+  border: 1px solid rgba(var(--gold-rgb), 0.38);
   border-radius: 2px;
   padding: 0.9rem 0.5rem;
   box-shadow: 0 1px 1px rgba(var(--ink-rgb), 0.05), 0 5px 12px rgba(var(--ink-rgb), 0.05);
@@ -354,143 +279,56 @@ html[lang="mr"] .hero__date { font-size: clamp(1.75rem, 7vw, 2.75rem); line-heig
 .clock__l { display: block; font-size: 0.7rem; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--ink-soft); margin-top: 0.35rem; }
 html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
-.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--blush-text); }
+.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--lotus); }
 
-/* The only tinted band on the page and the only left aligned block, so the
-   scroll has one clear stop in it and a stranger can see where the practical
-   half of the invitation begins without reading a word. Bleeds to the edge of
-   main's padding box, which on a phone is the edge of the screen. */
+/* The practical half of the invitation. The same cream paper as the cover,
+   starting from the same watercolour edge, and bleeding to the edges of the
+   column so the ink has the whole width to move in. */
 .venue {
-  background: var(--blush-soft);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   margin-inline: calc(var(--gutter) * -1);
-  padding: 3.25rem var(--gutter) 3.5rem;
-  text-align: left;
+  padding: calc(72 * var(--u)) var(--gutter) 4rem;
+  text-align: center;
+  background: var(--cream);
 }
-@media (min-width: 68rem) {
-  .venue { border-radius: 1.25rem; padding-inline: 3rem; }
-}
+.venue .edge { top: 0; }
+.venue__inner { position: relative; z-index: 3; }
 
-/* Holds the band's content to the same column and the same left edge as the
-   hero card above it, so the page has one spine instead of a wide block of
-   tint with everything huddled in its left third. */
-.venue__inner { max-width: var(--measure); margin: 0 auto; }
-
-.venue .section__title { text-align: left; }
-.venue .section__title::after {
-  margin-left: 0;
-  background: linear-gradient(90deg, var(--blush), rgba(var(--blush-rgb), 0));
-}
-
-/* Balanced, because both of these wrap to two or three lines on a phone in
-   both scripts, and a left aligned block with one orphaned word reads as a
-   mistake on the one panel a guest comes back to on the day. */
-.venue__name { font-family: var(--display); font-size: 1.75rem; line-height: 1.25; margin: 0;
+.venue__name { font-family: var(--display); font-size: 1.75rem; line-height: 1.35; margin: 0;
   text-wrap: balance; }
-.venue__address { color: var(--ink-soft); max-width: 26rem; margin: 0.4rem 0 1.75rem;
+.venue__address { color: var(--ink-soft); max-width: 26rem; margin: 0.4rem auto 1.75rem;
   text-wrap: balance; }
 
+/* A drop of gold. Pressing it, or arriving at it, lets ink out around it. */
 .cta {
   display: inline-block; text-decoration: none;
-  border: 1px solid var(--blush-text); color: var(--ink);
-  border-radius: 999px; padding: 0.7rem 1.6rem; font-size: 0.9rem;
-  letter-spacing: 0.06em; transition: background 0.2s ease, color 0.2s ease;
+  color: var(--ink); font-size: 1.05rem; font-weight: 700; line-height: 1.4;
+  padding: 0.95rem 1.7rem;
+  border-radius: 52% 48% 46% 54% / 62% 58% 42% 38%;
+  background: radial-gradient(120% 160% at 30% 20%, var(--gold-hi), var(--gold));
+  box-shadow: 0 0 0 5px rgba(var(--gold-rgb), 0.22), 0 6px 14px rgba(90, 60, 10, 0.28);
+  transition: border-radius 0.7s cubic-bezier(0.3, 2.2, 0.4, 1), transform 0.2s;
 }
-.cta:hover, .cta:focus-visible { background: var(--blush-text); color: var(--cream); }
+.cta:active { transform: scale(0.95); border-radius: 44% 56% 58% 42% / 42% 46% 54% 58%; }
 
 .foot { text-align: center; padding: 2.5rem var(--gutter) 3.5rem; color: var(--ink-soft);
   font-size: 0.9rem; }
-/* Held to main's width so on a wide screen it lines up with the venue band's
-   right edge instead of the window's. */
-.foot__credit { max-width: 64rem; margin: 2.5rem auto 0; text-align: right; font-size: 0.75rem; }
+.foot__credit { margin: 2.5rem 0 0; text-align: right; font-size: 0.75rem; }
 .foot__credit a { color: inherit; }
 
 /* Entry motion, opt out respected. */
 .reveal { opacity: 0; transform: translateY(1rem); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.is-in { opacity: 1; transform: none; }
 
-/* The envelope. A cover laid over a page that is already complete, never a
-   gate in front of one. Nothing below this comment is in index.html: if
-   assets/app.js does not run, none of it exists and the guest just reads the
-   invitation. */
-.envelope-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  background: var(--cream);
-  transition: opacity 0.42s ease;
-}
-.envelope-stage.is-clearing { opacity: 0; pointer-events: none; }
-
-.envelope {
-  position: relative;
-  width: min(68vw, 19rem);
-  aspect-ratio: 3 / 2;
-  perspective: 900px;
-  opacity: 0;
-  transform: translateY(0.75rem) scale(0.97);
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-.envelope.is-lit { opacity: 1; transform: none; }
-
-.envelope__body {
-  position: absolute;
-  inset: 0;
-  background: var(--blush-soft);
-  border: 1px solid var(--blush);
-  border-radius: 0.3rem;
-}
-
-/* The front pocket, the fold a real envelope shows below its flap. */
-.envelope__pocket {
-  position: absolute;
-  inset: 0;
-  background: var(--rule);
-  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
-  border-radius: 0.3rem;
-}
-
-/* Closed, the flap is a triangle hanging from the top edge. Open, it swings up
-   and back over the top, clear of the pocket, so no stacking games are needed. */
-.envelope__flap {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 62%;
-  background: var(--blush);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top center;
-  transform: rotateX(0deg);
-  transition: transform 0.62s cubic-bezier(0.33, 0, 0.2, 1);
-}
-.envelope.is-open .envelope__flap { transform: rotateX(-168deg); }
-
-/* Wax, pressed where the flap tip meets the body. */
-.envelope__seal {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  width: 2.6rem;
-  height: 2.6rem;
-  margin: -1.3rem 0 0 -1.3rem;
-  border-radius: 50%;
-  background: var(--blush-text);
-  box-shadow: inset 0 0 0 2px var(--blush-soft), inset 0 0 0 3px var(--blush-text);
-  transition: opacity 0.26s ease, transform 0.26s ease;
-}
-.envelope.is-unsealed .envelope__seal { opacity: 0; transform: scale(0.55) translateY(0.4rem); }
-
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   /* The trace is printed, not drawn. Cancelling the animation leaves the
      resting state, which is the finished line. */
   .ornament path { animation: none; }
+  .cta { transition: none; }
   * { scroll-behavior: auto !important; }
-  /* Belt to app.js's braces: playEnvelope already declines to build anything
-     when reduce is set, and if it somehow did, nothing here would move. */
-  .envelope-stage { display: none; }
 }
 
 /* On paper nothing scrolls, so nothing reveals, and the language toggle is
@@ -498,12 +336,7 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
 @media print {
   .reveal { opacity: 1; transform: none; transition: none; }
   .bar { display: none; }
-  .envelope-stage { display: none; }
-  .venue { background: none; border: 1px solid var(--rule); }
-  /* Real paper has its own deckle and its own tooth, and a printer asked to
-     reproduce either will only waste ink on it. The trace is drawn, not
-     animated, so it prints as it stands. */
-  .dust { display: none; }
-  .hero__panel { clip-path: none; filter: none; border: 1px solid var(--rule); }
+  /* Real paper has its own tooth. */
+  .dust, .ink { display: none; }
   .ornament path { animation: none; }
 }

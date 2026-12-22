@@ -40,7 +40,7 @@ test("content.js exposes the required top level fields", () => {
   assert.equal(typeof CONTENT.siteUrl, "string");
   assert.equal(typeof CONTENT.strings, "object");
   assert.ok(CONTENT.strings !== null);
-  assert.deepEqual(Object.keys(CONTENT).sort(), ["eventISO", "mapUrl", "siteUrl", "strings"]);
+  assert.deepEqual(Object.keys(CONTENT).sort(), ["eventISO", "haldiISO", "mapUrl", "siteUrl", "strings"]);
   assert.equal(Object.isFrozen(CONTENT), true);
 });
 
@@ -48,13 +48,21 @@ test("content.js exposes the required top level fields", () => {
 // it faithfully. The offset is what makes the instant unambiguous, so an edit
 // that drops it, or that leaves a date the browser cannot parse, is the
 // failure mode worth catching here rather than on the day.
-test("eventISO is a parseable instant carrying an explicit UTC offset", () => {
-  assert.match(
-    CONTENT.eventISO,
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/,
-    "eventISO must state its own offset, or it means a different moment in every timezone"
-  );
-  assert.ok(!Number.isNaN(Date.parse(CONTENT.eventISO)), "eventISO does not parse");
+test("eventISO and haldiISO are parseable instants carrying an explicit UTC offset", () => {
+  for (const name of ["eventISO", "haldiISO"]) {
+    assert.match(
+      CONTENT[name],
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/,
+      `${name} must state its own offset, or it means a different moment in every timezone`
+    );
+    assert.ok(!Number.isNaN(Date.parse(CONTENT[name])), `${name} does not parse`);
+  }
+});
+
+// The Haldi is the day before the Vivah, and the countdown counts to the Vivah.
+// Swapping the two would count to the wrong ceremony.
+test("the Haldi comes before the Vivah the countdown counts to", () => {
+  assert.ok(Date.parse(CONTENT.haldiISO) < Date.parse(CONTENT.eventISO));
 });
 
 // Everything absolute on the page is built by joining a path onto siteUrl, so
@@ -110,8 +118,8 @@ test("writeLang stores under the shared key and swallows storage errors", () => 
 // double one closing the verse. Both are deliberate, like the Latin countdown
 // digits, and both are exactly the kind of thing a later pass "corrects".
 test("the shloka keeps its dandas in Marathi and its pipes in English", () => {
-  const one = CONTENT.strings["hero.shlokaOne"];
-  const two = CONTENT.strings["hero.shlokaTwo"];
+  const one = CONTENT.strings["invocation.shlokaOne"];
+  const two = CONTENT.strings["invocation.shlokaTwo"];
   assert.ok(one.mr.endsWith("।") && !one.mr.endsWith("॥"), "line one must close with a single danda");
   assert.ok(two.mr.endsWith("॥"), "line two must close with a double danda");
   assert.ok(one.en.endsWith(" |") && !one.en.endsWith("||"), "the transliterated line one must close with one pipe");

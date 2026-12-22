@@ -1,8 +1,15 @@
 # Images
 
-There are no photographs on this site and none are planned. The invitation is
-typographic: the hero is a ruled card in the site's palette, not a photo with
-text over it. Two files live here.
+## `wedding/`
+
+`painting-720.webp`, `painting-1080.webp` and `painting-1442.webp` are the
+Radha and Krishna painting on the cover, at three widths so a phone downloads
+only what it can show. They are cropped from the owner's original (the cream
+border and the corner mark removed).
+
+`figures-mask.png` is the same crop, 270x471, white where Radha and Krishna
+are. `assets/ink.js` reads it so that ink never sits on them. **If the painting
+changes, this mask has to be redrawn to match.**
 
 ## `favicon.svg`
 
@@ -13,7 +20,7 @@ The browser tab icon. Nothing to do.
 `og-preview.png` is the 1200x630 card WhatsApp, Facebook and X show when the
 link is pasted. `og-preview.html` is the source it was rendered from. The card
 is typographic and uses the same palette and fonts as the site: the two names,
-the occasion, the date and the venue on cream, inside a double rule.
+"Weds", the wedding date and the venue on cream, inside a double rule.
 
 The Marathi text in `og-preview.html` is pinned to `content.js` by a test, so
 the card cannot quietly disagree with the invitation. If you change a name or

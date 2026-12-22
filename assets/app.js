@@ -1,7 +1,7 @@
 import { CONTENT } from "../content.js";
 import { resolve, readLang, writeLang, LANGS, DEFAULT_LANG } from "./i18n.js";
 import { remaining } from "./countdown.js";
-import { playEnvelope } from "./envelope.js";
+import { playInk } from "./ink.js";
 
 const strings = CONTENT.strings;
 const t = (key, lang) => resolve(strings, key, lang);
@@ -79,7 +79,7 @@ function wireToggle(root, initial) {
 }
 
 function revealOnScroll(root) {
-  const sections = [...root.querySelectorAll("main > section")];
+  const sections = [...root.querySelectorAll("main > section:not(.hero)")];
 
   let observer;
   try {
@@ -103,6 +103,9 @@ function revealOnScroll(root) {
 }
 
 function start() {
+  // First, so nothing that fails below can leave the cover as blank paper.
+  playInk(document, window);
+
   const lang = readLang(window.localStorage);
 
   document.getElementById("map-link").href = CONTENT.mapUrl;
@@ -111,9 +114,6 @@ function start() {
   wireToggle(document, lang);
   startCountdown(document);
   revealOnScroll(document);
-  // Last, and never awaited by anything above it. The invitation is finished
-  // and on screen before the envelope is laid over it for a moment.
-  playEnvelope(document, window);
 }
 
 start();

@@ -3,17 +3,19 @@
 // A test asserts no value is left as a "TODO: " placeholder.
 
 export const CONTENT = Object.freeze({
-  // Ceremony start instant. The +05:30 offset is IST, so the countdown is
-  // correct for a guest opening the site from any timezone.
-  eventISO: "2026-10-24T10:00:00+05:30",
+  // The Vivah start instant, which the countdown counts to. The +05:30 offset
+  // is IST, so the countdown is correct for a guest opening the site from any
+  // timezone.
+  eventISO: "2026-12-31T12:35:00+05:30",
 
-  // The Maps URLs form Google documents for opening one specific place:
-  // query carries the coordinates as the human readable fallback, and
-  // query_place_id pins which place is meant. Both are required together.
-  // The coordinates and the place id were both read out of the share link
-  // for the venue, and the result was opened in a browser to confirm it
-  // lands on the right pin rather than on the village.
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=19.152206%2C75.1053699&query_place_id=ChIJb37tCwBb2zsRMcSjGLz745U",
+  // The Haldi start instant. Only the structured data reads it, as the
+  // wedding's sub event; the page itself states the Haldi in words.
+  haldiISO: "2026-12-30T16:00:00+05:30",
+
+  // The owner's own share link for Sanjog Lawns. It opens the pin they chose.
+  // The long form (coordinates plus place id) could not be resolved from the
+  // build machine, so the structured data carries no coordinates.
+  mapUrl: "https://maps.app.goo.gl/WgUdKNPsvAWkXb7J8",
 
   // The deployed origin, no trailing slash. Open Graph, the canonical link and
   // schema.org all require absolute URLs, so this is the one address on the
@@ -22,60 +24,88 @@ export const CONTENT = Object.freeze({
   siteUrl: "https://abhishek-and-mansi.netlify.app",
 
   strings: {
-    "meta.title": { mr: "अभिषेक आणि मानसी | साखरपुडा", en: "Abhishek and Mansi | Engagement" },
+    "meta.title": { mr: "मानसी आणि अभिषेक | शुभ विवाह", en: "Mansi and Abhishek | Wedding" },
     "meta.description": {
-      mr: "अभिषेक आणि मानसी यांचा साखरपुडा सोहळा, २४ ऑक्टोबर २०२६, श्री क्षेत्र मढी, ता. पाथर्डी.",
-      en: "The engagement of Abhishek and Mansi, 24 October 2026, Shri Kshetra Madhi, Pathardi."
+      mr: "मानसी आणि अभिषेक यांचा शुभ विवाह सोहळा, 31 डिसेंबर 2026, संजोग लॉन्स, अहिल्यानगर.",
+      en: "The wedding of Mansi and Abhishek, 31 December 2026, Sanjog Lawns, Ahilyanagar."
     },
 
     "nav.toggle": { mr: "English", en: "मराठी" },
     "nav.toggleLabel": { mr: "भाषा बदला", en: "Change language" },
 
-    "hero.blessing": { mr: "॥ श्री ॥", en: "॥ Shree ॥" },
-    // The Ganesh shloka that completes the invocation above it. Two keys, not
-    // one string with a newline in it, because these are set with textContent
-    // and a literal newline would collapse to a space.
-    // The English is transliterated, never translated: a shloka is recited,
-    // not read for meaning, and the dandas are carried across as the ASCII
-    // pipes a reciter expects. The single danda ends the first line and the
-    // double danda closes the verse, so neither is punctuation to tidy up.
-    "hero.shlokaOne": {
+    // The cover. "श्री" and "Weds" are written the same in both languages, as
+    // on the printed invitation. The bride's name comes first, as it does there.
+    "hero.blessing": { mr: "श्री", en: "श्री" },
+    "hero.bride": { mr: "मानसी", en: "Mansi" },
+    "hero.weds": { mr: "Weds", en: "Weds" },
+    "hero.groom": { mr: "अभिषेक", en: "Abhishek" },
+    "hero.haldi": { mr: "हळद: बुधवार, 30 डिसेंबर 2026", en: "Haldi: Wednesday, 30 December 2026" },
+    "hero.vivah": {
+      mr: "विवाह: गुरुवार, 31 डिसेंबर 2026, दुपारी 12:35",
+      en: "Wedding: Thursday, 31 December 2026, 12:35 PM"
+    },
+
+    // The invocation. The English is transliterated, never translated: a
+    // mantra and a shloka are recited, not read for meaning, and the dandas are
+    // carried across as the ASCII pipes a reciter expects. The single danda
+    // ends the first line and the double danda closes the verse, so neither is
+    // punctuation to tidy up. Two keys for the shloka, not one string with a
+    // newline in it, because these are set with textContent and a literal
+    // newline would collapse to a space.
+    "invocation.om": { mr: "ॐ श्री गणेशाय नमः", en: "Om Shri Ganeshaya Namah" },
+    "invocation.shlokaOne": {
       mr: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।",
       en: "Vakratunda Mahakaya Suryakoti Samaprabha |"
     },
-    "hero.shlokaTwo": {
+    "invocation.shlokaTwo": {
       mr: "निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       en: "Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada ||"
     },
-    "hero.invite": {
-      mr: "आमच्या आयुष्यातील या आनंदाच्या क्षणी आपण सहकुटुंब उपस्थित राहून आम्हाला आशीर्वाद द्यावेत, ही आग्रहाची विनंती.",
-      en: "Please join us, with your family, for this happy moment in our lives. Your presence and your blessings would mean everything to us."
+    "invocation.blessing": {
+      mr: "श्री कानिफनाथ महाराजांचा शुभ आशिर्वाद सह.",
+      en: "With the blessings of Shri Kanifnath Maharaj."
     },
-    "hero.groom": { mr: "अभिषेक", en: "Abhishek" },
-    "hero.and": { mr: "आणि", en: "and" },
-    "hero.bride": { mr: "मानसी", en: "Mansi" },
-    "hero.occasion": { mr: "साखरपुडा सोहळा", en: "Engagement Ceremony" },
-    "hero.date": { mr: "शनिवार, २४ ऑक्टोबर २०२६", en: "Saturday, 24 October 2026" },
-    "hero.time": { mr: "सकाळी १०:०० वाजता", en: "10:00 AM" },
-    "hero.venueShort": { mr: "कानिफनाथ मंगल कार्यालय, मढी", en: "Kanifnath Mangal Karyalay, Madhi" },
 
-    "countdown.heading": { mr: "सोहळ्यासाठी उरलेले दिवस", en: "Counting down to the day" },
+    "welcome.family": {
+      mr: "समस्त उंडे कुटुंबाकडून तुम्हाला आग्रहाचे आमंत्रण",
+      en: "The whole Unde family warmly invites you"
+    },
+    "welcome.announce": {
+      mr: "श्री गणेशाच्या कृपेने मानसी आणि अभिषेक यांचा शुभ विवाह सोहळा 31 डिसेंबर 2026 रोजी संपन्न होणार आहे.",
+      en: "By the grace of Shri Ganesh, Mansi and Abhishek will be married on 31 December 2026."
+    },
+
+    "events.heading": { mr: "कार्यक्रम", en: "Ceremonies" },
+    "events.haldiName": { mr: "हळद", en: "Haldi" },
+    "events.haldiDate": { mr: "बुधवार, 30 डिसेंबर 2026", en: "Wednesday, 30 December 2026" },
+    "events.haldiTime": { mr: "सायं. 4 ते 6", en: "4 PM to 6 PM" },
+    "events.vivahName": { mr: "विवाह", en: "Wedding" },
+    "events.vivahDate": { mr: "गुरुवार, 31 डिसेंबर 2026", en: "Thursday, 31 December 2026" },
+    "events.vivahTime": { mr: "दुपारी 12:35", en: "12:35 PM" },
+    "events.place": { mr: "संजोग लॉन (अहिल्यानगर)", en: "Sanjog Lawns (Ahilyanagar)" },
+
+    "venue.name": { mr: "संजोग लॉन्स अँड बँक्वेट", en: "Sanjog Lawns and Banquet" },
+    "venue.address": {
+      mr: "राजपाल जवळ, डॉन बॉस्को परिसर, अहिल्यानगर, महाराष्ट्र 414003",
+      en: "Near Rajpal, Don Bosco Area, Ahilyanagar, Maharashtra 414003"
+    },
+    "venue.mapCta": { mr: "लोकेशन साठी क्लिक करा", en: "Click for location" },
+
+    "note.body": {
+      mr: "आम्हा दोघांनाही खूप आनंद होत आहे की तुम्ही आमच्या आयुष्यातील या सर्वात खास आणि आनंदी दिवसाचे साक्षीदार होत आहात. साखरपुड्यापासून तुमच्या सगळ्यांकडून मिळालेलं प्रेम, आशीर्वाद आणि आपुलकी पाहून आम्ही खरोखरच भारावून गेलो आहोत. या गोड भावनांनी आमच्या मनात एक वेगळीच जागा घेतली आहे. तुमच्या या प्रेमाबद्दल आणि आपुलकीबद्दल आम्हा दोघांकडून मनापासून खूप खूप धन्यवाद! आता आमच्या लग्नाच्या सोहळ्यातही तुमची साथ आणि आशीर्वाद मिळावेत, याची आम्ही आतुरतेने वाट पाहत आहोत.",
+      en: "We are both so happy that you will be with us to witness the most special and joyful day of our lives. Since the engagement, the love, blessings and warmth you have all shown us have truly overwhelmed us, and these feelings have found a place of their own in our hearts. From both of us, thank you, with all our hearts, for your love and affection! Now we look forward eagerly to having you with us, and to your blessings, at our wedding too."
+    },
+    "note.sign": { mr: "तुमचेच, वधू आणि वर", en: "Yours, the bride and groom" },
+
+    "countdown.heading": { mr: "उलटी गिनती सुरू झाली", en: "The Countdown Begins" },
     "countdown.days": { mr: "दिवस", en: "Days" },
     "countdown.hours": { mr: "तास", en: "Hours" },
     "countdown.minutes": { mr: "मिनिटे", en: "Minutes" },
     "countdown.seconds": { mr: "सेकंद", en: "Seconds" },
     "countdown.passed": {
-      mr: "आमचा साखरपुडा झाला. आपल्या शुभेच्छांबद्दल मनःपूर्वक आभार.",
-      en: "We are engaged. Thank you for all your blessings and wishes."
+      mr: "आमचा विवाह संपन्न झाला. आपल्या आशीर्वादाबद्दल मनःपूर्वक आभार.",
+      en: "We are married. Thank you for all your blessings."
     },
-
-    "venue.heading": { mr: "स्थळ", en: "Venue" },
-    "venue.name": { mr: "कानिफनाथ मंगल कार्यालय", en: "Kanifnath Mangal Karyalay" },
-    "venue.address": {
-      mr: "श्री क्षेत्र मढी, ता. पाथर्डी, जि. अहिल्यानगर",
-      en: "Shri Kshetra Madhi, Tal. Pathardi, Dist. Ahilyanagar"
-    },
-    "venue.mapCta": { mr: "गूगल मॅपवर उघडा", en: "Open in Google Maps" },
 
     "footer.note": { mr: "आपल्या शुभेच्छा हाच आमचा आशीर्वाद.", en: "Your blessings are the only gift we need." }
   }

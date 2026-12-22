@@ -140,8 +140,7 @@ test("the canonical link points at the deployed origin", () => {
   assert.equal(found[1], `${CONTENT.siteUrl}/`);
 });
 
-// A third copy of the date, the venue and the coordinates lives in the
-// JSON-LD, and it is in the markup rather than built by app.js because the
+// A third copy of the dates and the venue lives in the JSON-LD, and it is in the markup rather than built by app.js because the
 // crawlers that read it do not run scripts. That makes it the same kind of
 // drift hazard as the seeded text, so pin it the same way.
 test("the structured data matches content.js exactly", () => {
@@ -159,13 +158,16 @@ test("the structured data matches content.js exactly", () => {
   assert.equal(ld.location.name, CONTENT.strings["venue.name"].en);
   assert.equal(ld.location.address, CONTENT.strings["venue.address"].en);
   assert.equal(ld.location.hasMap, CONTENT.mapUrl);
+  // The map link is a share link with no coordinates in it, so any geo block
+  // here would be a hand typed copy that nothing can check.
+  assert.equal(ld.location.geo, undefined);
 
-  // The coordinates are written once, inside the Maps URL. Read them back out
-  // of it rather than trusting a second hand copy.
-  const query = new URL(CONTENT.mapUrl).searchParams.get("query");
-  const [lat, lng] = query.split(",").map(Number);
-  assert.equal(ld.location.geo.latitude, lat);
-  assert.equal(ld.location.geo.longitude, lng);
+  // The Haldi rides along as the wedding's sub event, at the same lawn.
+  assert.equal(ld.subEvent["@type"], "Event");
+  assert.equal(ld.subEvent.name, CONTENT.strings["events.haldiName"].en);
+  assert.equal(ld.subEvent.startDate, CONTENT.haldiISO);
+  assert.equal(ld.subEvent.location.name, CONTENT.strings["venue.name"].en);
+  assert.equal(ld.subEvent.location.address, CONTENT.strings["venue.address"].en);
 });
 
 // images/og-preview.png is a raster, so nothing can read it back and check it.
@@ -175,7 +177,7 @@ test("the structured data matches content.js exactly", () => {
 // images/og-preview.html and re-render the PNG. images/README.md says how.
 test("the link preview card source matches content.js mr exactly", () => {
   const card = readFileSync(new URL("../images/og-preview.html", import.meta.url), "utf8");
-  for (const key of ["hero.blessing", "hero.groom", "hero.and", "hero.bride", "hero.occasion", "hero.date", "hero.venueShort"]) {
+  for (const key of ["hero.blessing", "hero.bride", "hero.weds", "hero.groom", "events.vivahDate", "events.place"]) {
     assert.ok(
       card.includes(`>${CONTENT.strings[key].mr}<`),
       `og-preview.html does not carry the current ${key}: "${CONTENT.strings[key].mr}"`

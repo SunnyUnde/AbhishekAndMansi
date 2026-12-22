@@ -56,42 +56,37 @@ function dustAlpha(rgbToken) {
 const cream = channels("cream");
 const paperHi = channels("paper-hi");
 const paperLo = channels("paper-lo");
-const blushSoft = channels("blush-soft");
-const blushText = channels("blush-text");
+const lotus = channels("lotus");
+const goldHi = channels("gold-hi");
+const ultramarine = channels("ultramarine");
+const WHITE = [255, 255, 255];
 const ink = channels("ink");
 const inkSoft = channels("ink-soft");
-const blush = channels("blush");
+const gold = channels("gold");
 
-const dustBlush = over(blush, cream, dustAlpha("blush-rgb"));
+const dustGold = over(gold, cream, dustAlpha("gold-rgb"));
 const dustInk = over(ink, cream, dustAlpha("ink-rgb"));
 
 // Every pair of text colour and the surface under it, including every stop of
 // the two paper gradients, because a gradient is three backgrounds wearing one
 // declaration and the darkest stop is the one that decides.
 const PAIRS = [
-  ["names, date, time on the card (lightest stop)", ink, paperHi],
-  ["names, date, time on the card (middle stop)", ink, cream],
-  ["names, date, time on the card (darkest stop)", ink, paperLo],
-  ["venue line, invitation and shloka on the card (lightest stop)", inkSoft, paperHi],
-  ["venue line, invitation and shloka on the card (middle stop)", inkSoft, cream],
-  ["venue line, invitation and shloka on the card (darkest stop)", inkSoft, paperLo],
-  ["blessing and occasion on the card (lightest stop)", blushText, paperHi],
-  ["blessing and occasion on the card (middle stop)", blushText, cream],
-  ["blessing and occasion on the card (darkest stop)", blushText, paperLo],
-  ["countdown digits on a chip (lightest stop)", ink, paperHi],
+  ["names and dates on the cover while it is paper", ink, cream],
+  ["ceremony dates on a card (lightest stop)", ink, paperHi],
+  ["ceremony dates on a card (darkest stop)", ink, paperLo],
+  ["ceremony names on a card (darkest stop)", lotus, paperLo],
+  ["ceremony place on a card (darkest stop)", inkSoft, paperLo],
   ["countdown digits on a chip (darkest stop)", ink, paperLo],
   ["countdown labels on a chip (darkest stop)", inkSoft, paperLo],
-  ["body text on bare cream", inkSoft, cream],
-  ["body text on a blush dust dot", inkSoft, dustBlush],
-  ["body text on an ink dust dot", inkSoft, dustInk],
-  ["headings and footer on a blush dust dot", inkSoft, dustBlush],
-  ["the passed note on a blush dust dot", blushText, dustBlush],
-  ["the passed note on an ink dust dot", blushText, dustInk],
-  ["the language toggle on a blush dust dot", inkSoft, dustBlush],
-  ["venue name on the tinted band", ink, blushSoft],
-  ["venue address and heading on the tinted band", inkSoft, blushSoft],
-  ["the map button at rest", ink, blushSoft],
-  ["the map button hovered or focused", cream, blushText]
+  ["body text on a gold dust dot", ink, dustGold],
+  ["shloka, address and footer on bare cream", inkSoft, cream],
+  ["shloka and footer on a gold dust dot", inkSoft, dustGold],
+  ["shloka and footer on an ink dust dot", inkSoft, dustInk],
+  ["the passed note on a gold dust dot", lotus, dustGold],
+  ["the passed note on an ink dust dot", lotus, dustInk],
+  ["the language toggle", WHITE, ultramarine],
+  ["the map button (lightest stop)", ink, goldHi],
+  ["the map button (darkest stop)", ink, gold]
 ];
 
 test("every text carrying pair measures at least 4.5:1", () => {

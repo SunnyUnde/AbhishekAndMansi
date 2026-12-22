@@ -1,11 +1,8 @@
 # Abhishek and Mansi
 
-Engagement invitation site. Saturday 24 October 2026, 10:00 AM, Kanifnath
-Mangal Karyalay, Shri Kshetra Madhi, Tal. Pathardi, Dist. Ahilyanagar.
-
-The page is a hero card, a countdown and the venue. There are no photographs,
-no parents' names, no contact numbers and no travel notes. That is the whole
-invitation, by the family's decision.
+Wedding invitation site. Haldi on Wednesday 30 December 2026, 4 to 6 PM, and
+the wedding on Thursday 31 December 2026, 12:35 PM, both at Sanjog Lawns and
+Banquet, Ahilyanagar.
 
 ## Editing the site
 
@@ -40,11 +37,10 @@ Leave it.
 
 **The invitation is fully readable before any script runs.** The hero card
 carries its own Marathi text and `assets/app.js` only overwrites it. The
-envelope that opens on load is added by the script and removed again about a
-second and a half later. It is a cover over a finished page, never a gate in
-front of one: with no JavaScript there is no envelope and the guest simply
-reads the invitation. It does not animate at all under
-`prefers-reduced-motion: reduce`.
+painting on the cover is an ordinary image. Where the phone can, `assets/ink.js`
+opens on blank paper and reveals it through moving ink; with no JavaScript, no
+WebGL2, a slow phone or `prefers-reduced-motion: reduce`, the finished painting
+is simply there.
 
 ## Sharing and search
 
@@ -85,6 +81,6 @@ site. There is no build step and no environment variables to set.
 | `assets/style.css` | Palette and layout |
 | `assets/i18n.js` | Language resolution and storage |
 | `assets/countdown.js` | Countdown arithmetic |
-| `assets/envelope.js` | The opening envelope, and every reason not to show it |
+| `assets/ink.js` | The ink on the cover and around the map button |
 | `assets/app.js` | Wires the above to the page |
 | `images/og-preview.html` | Source of the WhatsApp preview card |
