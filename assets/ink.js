@@ -25,7 +25,6 @@
  */
 
 export const DONE = 3.4;     // seconds: the painting is complete and exact from here, whatever the flow did
-export const NAMED = 1.1;    // the names turn from ink on paper to white on the painting
 
 // A phone that cannot hold 20 frames a second through the reveal gets the finished painting instead.
 const SAMPLE = 20, SLOW_MS = 50;
@@ -37,7 +36,7 @@ export const ON_SCREEN = 0.3;
 
 const STEP = 1 / 60;
 const PRESSURE_ITERATIONS = 18;
-const ULTRA = [0.11, 0.19, 0.62], GOLD = [0.80, 0.58, 0.17], PINK = [0.86, 0.36, 0.55], SKY = [0.25, 0.48, 0.95];
+const SAREE = [0.68, 0.20, 0.25], GOLD = [0.80, 0.58, 0.28], PETAL = [0.93, 0.58, 0.46], DUSK = [0.34, 0.45, 0.62];
 
 // index.html has already blanked the cover to paper if this phone can run the ink and wants motion.
 export function playInk(root, view) {
@@ -59,7 +58,7 @@ export function playInk(root, view) {
     console.warn("ink off:", why);
     view.cancelAnimationFrame(raf);
     canvas.remove();
-    hero.classList.remove("is-blank", "is-paper");
+    hero.classList.remove("is-blank");
   }
 
   if (!gl || !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) {
@@ -194,7 +193,7 @@ export function playInk(root, view) {
           // the deities surface whole, on the clock: never half uncovered by a passing swirl
           r = mix(r, smoothstep(0.9, 2.3, time), deity);
           float cover = 1.0 - smoothstep(0.25, 0.8, r + (fibre - 0.5) * 0.3 * (1.0 - deity));
-          vec3 paper = vec3(0.953, 0.914, 0.824) + (hash(floor(css * 1.5)) - 0.5) * 0.045 + (fibre - 0.5) * 0.05;
+          vec3 paper = vec3(0.945, 0.890, 0.839) + (hash(floor(css * 1.5)) - 0.5) * 0.045 + (fibre - 0.5) * 0.05;
           // the painting's own colours seep into the paper ahead of the picture, as in wet watercolour
           float seep = r;
           vec2 at = art + wob * 3.0 * (1.0 - deity);
@@ -207,7 +206,7 @@ export function playInk(root, view) {
           }
           seep = smoothstep(0.0, 0.6, max(seep / 9.0, r) + (fibre - 0.5) * 0.16);
           seep = mix(seep, smoothstep(0.7, 1.5, time), deity) * smoothstep(0.0, 0.16, vUv.y);   // on the figures the wash is still and even, never rippled
-          paper = mix(paper, paper * mix(vec3(1.0), stain / 9.0 * 1.25, 0.85), seep);
+          paper = mix(paper, stain / 9.0, seep * 0.85);
           float rim = cover * (1.0 - cover) * 4.0 * smoothstep(0.0, 0.16, vUv.y);
           vec3 wet = mix(paper, ink, a * 0.95 * (1.0 - deity));
           wet = mix(wet, wet * vec3(0.72, 0.62, 0.55), rim * 0.55);
@@ -342,15 +341,15 @@ export function playInk(root, view) {
     return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)];
   };
   const BRUSHES = [
-    [ULTRA, 0.00, 1.25, arc(0.52, 0.26, 0.42, 0.20, 3.5, 7.6), 0.075],
+    [DUSK, 0.00, 1.25, arc(0.52, 0.26, 0.42, 0.20, 3.5, 7.6), 0.075],
     [GOLD, 0.10, 1.35, arc(0.48, 0.66, 0.40, 0.22, 0.4, 4.6), 0.065],
-    [PINK, 0.15, 1.20, arc(0.20, 0.84, 0.34, 0.22, 2.6, 5.6), 0.052],
-    [PINK, 0.30, 1.30, arc(0.55, 0.43, 0.20, 0.12, -1.0, 4.0), 0.050],
+    [PETAL, 0.15, 1.20, arc(0.20, 0.84, 0.34, 0.22, 2.6, 5.6), 0.052],
+    [PETAL, 0.30, 1.30, arc(0.55, 0.43, 0.20, 0.12, -1.0, 4.0), 0.050],
     [GOLD, 0.45, 1.50, arc(0.60, 0.64, 0.16, 0.14, 3.0, -2.0), 0.055],
-    [ULTRA, 0.55, 1.75, arc(0.62, 0.74, 0.34, 0.26, 1.9, -2.0), 0.075],
+    [SAREE, 0.55, 1.75, arc(0.62, 0.74, 0.34, 0.26, 1.9, -2.0), 0.075],
     [GOLD, 0.75, 1.80, arc(0.70, 0.22, 0.28, 0.15, -0.6, -4.4), 0.050],
-    [ULTRA, 1.05, 2.10, arc(0.34, 0.48, 0.36, 0.30, 1.4, 5.2), 0.065],
-    [PINK, 0.90, 1.95, arc(0.72, 0.50, 0.24, 0.18, 0.2, -3.0), 0.048],
+    [DUSK, 1.05, 2.10, arc(0.34, 0.48, 0.36, 0.30, 1.4, 5.2), 0.065],
+    [PETAL, 0.90, 1.95, arc(0.72, 0.50, 0.24, 0.18, 0.2, -3.0), 0.048],
   ];
 
   function choreograph(t, dt) {
@@ -360,7 +359,7 @@ export function playInk(root, view) {
       const [x, y] = path(u), [x2, y2] = path(v);
       const vx = (x2 - x) * W / (0.02 * (to - from)), vy = (y2 - y) * H / (0.02 * (to - from));
       const push = Math.min(1, 520 / Math.hypot(vx, vy));
-      splat(x * W, y * H, vx * push * dt * 9, vy * push * dt * 9, colour, dt * (colour === PINK ? 17 : 11) * (1 - 0.5 * u), radius);
+      splat(x * W, y * H, vx * push * dt * 9, vy * push * dt * 9, colour, dt * (colour === PETAL ? 17 : 11) * (1 - 0.5 * u), radius);
     }
   }
 
@@ -404,7 +403,7 @@ export function playInk(root, view) {
   function finish() {
     time = Math.max(time, DONE);
     clearAll();
-    hero.classList.remove("is-blank", "is-paper");
+    hero.classList.remove("is-blank");
   }
 
   function frame(now) {
@@ -419,7 +418,6 @@ export function playInk(root, view) {
     time += dt;
     const simDt = Math.min(dt, 1 / 30);
     if (time >= ON_SCREEN) hero.classList.remove("is-blank");
-    if (time >= NAMED) hero.classList.remove("is-paper");
     if (revealing && time >= DONE) finish();
     if (time < DONE) choreograph(time, simDt);
     for (const s of queue.splice(0)) splat(...s);
@@ -456,13 +454,13 @@ export function playInk(root, view) {
       const dx = p.x - prev.x, dy = p.y - prev.y;
       const dist = Math.hypot(dx, dy);
       if (dist < 2) return;
-      const colour = (turn++ % 14) < 9 ? SKY : GOLD;
+      const colour = (turn++ % 14) < 9 ? DUSK : GOLD;
       const k = Math.min(1, 45 / dist) * 9;
       // ink to both sides of the finger, pushed apart a little, so the stroke curls
       for (const side of [1, -1]) {
         const ox = -dy / dist * 9 * side, oy = dx / dist * 9 * side;
         push(section, p.x - box.left + ox, p.y - box.top + oy, dx * k + ox * 5, dy * k + oy * 5,
-          side > 0 ? colour : (colour === SKY ? ULTRA : GOLD), Math.min(1.1, 0.35 + dist / 40), 0.036);
+          side > 0 ? colour : (colour === DUSK ? SAREE : GOLD), Math.min(1.1, 0.35 + dist / 40), 0.036);
       }
     }
     prev = p;
@@ -471,7 +469,7 @@ export function playInk(root, view) {
   function burst() {
     const b = button.getBoundingClientRect(), v = venue.getBoundingClientRect();
     const cx = b.left - v.left + b.width / 2, cy = b.top - v.top + b.height / 2;
-    const colours = [GOLD, SKY, PINK];
+    const colours = [GOLD, DUSK, PETAL];
     for (let i = 0; i < 12; i++) {
       const a = i / 12 * Math.PI * 2 + 0.3, c = Math.cos(a), s = Math.sin(a);
       // tangential part of the push makes the burst wind into curls

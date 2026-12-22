@@ -27,8 +27,8 @@ test("every custom property declared in :root is used somewhere in the styleshee
   assert.deepEqual(unused, [], `style.css declares tokens nothing uses: ${unused.join(", ")}`);
 });
 
-// Some Android browsers darken any page that does not opt out, which turned the
-// paper brown and left a pale strip under the painting.
+// Some Android browsers darken any page that does not opt out, which shifts the
+// colours away from the painting.
 test("the page opts out of being darkened, or having its dates turned into links", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<meta name="color-scheme" content="only light">/);

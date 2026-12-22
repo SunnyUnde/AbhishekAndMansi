@@ -2,13 +2,13 @@
 
 ## `wedding/`
 
-`painting-720.webp`, `painting-1080.webp` and `painting-1442.webp` are the
-Radha and Krishna painting on the cover, at three widths so a phone downloads
-only what it can show. They are cropped from the owner's original (the cream
-border and the corner mark removed).
+`shiv-parvati-himalaya.webp` is the Shiva and Parvati painting on the cover,
+736x1468. The 1104 rows from row 164 are the picture as supplied. The sky above and
+the ground below are made from its own edge colours, blurred, so the names stay
+clear of Shiva and the feet stay clear of the melting edge.
 
-`figures-mask.png` is the same crop, 270x471, white where Radha and Krishna
-are. `assets/ink.js` reads it so that ink never sits on them. **If the painting
+`figures-mask.png` has the same proportions, white where Shiva and Parvati are.
+`assets/ink.js` reads it so that ink never sits on them. **If the painting
 changes, this mask has to be redrawn to match.**
 
 ## `favicon.svg`
@@ -20,7 +20,7 @@ The browser tab icon. Nothing to do.
 `og-preview.png` is the 1200x630 card WhatsApp, Facebook and X show when the
 link is pasted. `og-preview.html` is the source it was rendered from. The card
 is typographic and uses the same palette and fonts as the site: the two names,
-"Weds", the wedding date and the venue on cream, inside a double rule.
+"Weds", the wedding date and the venue on the same paper, inside a double rule.
 
 The Marathi text in `og-preview.html` is pinned to `content.js` by a test, so
 the card cannot quietly disagree with the invitation. If you change a name or

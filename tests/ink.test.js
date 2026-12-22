@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
-import { DONE, NAMED, ON_SCREEN, tooSlow, playInk } from "../assets/ink.js";
+import { DONE, ON_SCREEN, tooSlow, playInk } from "../assets/ink.js";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const html = read("index.html");
@@ -10,22 +10,20 @@ const ink = read("assets/ink.js");
 const app = read("assets/app.js");
 const hero = html.match(/<section class="hero"[\s\S]*?<\/section>/)[0];
 const painting = hero.match(/<img class="hero__painting"[\s\S]*?>/)[0];
-const files = [...painting.matchAll(/(images\/wedding\/[\w-]+\.webp) (\d+)w/g)].map(([, file, w]) => [file, Number(w)]);
+const size = statSync(new URL(`../${painting.match(/src="([^"]+)"/)[1]}`, import.meta.url)).size;
 
 test("the painting is an ordinary decorative image, finished without a script", () => {
   assert.match(painting, /\salt=""/);
-  assert.equal(files.length, 3);
-  for (const [file] of files) assert.ok(statSync(new URL(`../${file}`, import.meta.url)).size > 0);
   assert.match(html, /<section class="hero" aria/, "the cover is blanked in the markup; only a script may do that");
 });
 
-// Measured from the exported files: 199, 375 and 570 KB.
-test("each size of the painting stays inside its weight budget", () => {
-  const budget = { 720: 220e3, 1080: 400e3, 1442: 600e3 };
-  for (const [file, width] of files) {
-    const { size } = statSync(new URL(`../${file}`, import.meta.url));
-    assert.ok(size <= budget[width], `${file} is ${size} bytes, over ${budget[width]}`);
-  }
+test("the painting stays inside its weight budget", () => {
+  assert.ok(size > 0 && size <= 300e3, `the painting is ${size} bytes`);
+});
+
+test("the cover box has the painting's proportions, so it is never stretched", () => {
+  const [, w, h] = painting.match(/width="(\d+)" height="(\d+)"/);
+  assert.match(css, new RegExp(`\\.hero \\{[^}]*aspect-ratio: ${w} / ${h};`));
 });
 
 test("the mask has the painting's proportions, so it covers the figures it was drawn for", () => {
@@ -35,15 +33,14 @@ test("the mask has the painting's proportions, so it covers the figures it was d
   assert.ok(Math.abs(mask - w / h) < 0.002, `mask is ${mask}, painting is ${w / h}`);
 });
 
-test("the names turn white before the reveal ends, and it ends inside four seconds", () => {
-  assert.ok(NAMED < DONE);
+test("the reveal ends inside four seconds", () => {
   assert.ok(DONE <= 4);
 });
 
-test("the painting is uncovered after the canvas is up and before the names need it", () => {
-  assert.ok(ON_SCREEN > 0.1 && ON_SCREEN < NAMED);
+test("the painting is uncovered after the canvas is up and well before the reveal ends", () => {
+  assert.ok(ON_SCREEN > 0.1 && ON_SCREEN < 1);
   assert.match(ink, /if \(time >= ON_SCREEN\) hero\.classList\.remove\("is-blank"\)/);
-  assert.match(ink, /function finish\(\) \{[^}]*remove\("is-blank", "is-paper"\)/, "skipping the reveal would strand a blank cover");
+  assert.match(ink, /function finish\(\) \{[^}]*remove\("is-blank"\)/, "skipping the reveal would strand a blank cover");
 });
 
 test("a phone under 20 frames a second is too slow, judged only on a full sample", () => {
@@ -66,13 +63,13 @@ function opening({ webgl2, reduce }) {
 }
 
 test("the cover opens as blank paper only where the ink can and may run", () => {
-  assert.deepEqual(opening({ webgl2: true, reduce: false }), ["is-blank", "is-paper"]);
+  assert.deepEqual(opening({ webgl2: true, reduce: false }), ["is-blank"]);
   assert.deepEqual(opening({ webgl2: true, reduce: true }), [], "reduced motion was given the ink");
   assert.deepEqual(opening({ webgl2: false, reduce: false }), [], "a phone without WebGL2 was left on blank paper");
 });
 
 test("nothing can strand a guest on blank paper", () => {
-  assert.match(html, /src="assets\/app\.js"\s+onerror="[^"]*classList\.remove\('is-blank', 'is-paper'\)"/);
+  assert.match(html, /src="assets\/app\.js"\s+onerror="[^"]*classList\.remove\('is-blank'\)"/);
   assert.match(app, /function start\(\) \{\s*(\/\/.*\s*)*playInk\(document, window\);/, "the ink no longer starts first");
 });
 
@@ -88,7 +85,7 @@ function cover(...names) {
 }
 
 test("a phone that fails to start the ink gets the finished cover back", () => {
-  const { classes, root } = cover("is-blank", "is-paper");
+  const { classes, root } = cover("is-blank");
   playInk(root, { cancelAnimationFrame() {} });
   assert.deepEqual([...classes], []);
 });
@@ -100,7 +97,7 @@ test("a cover that was never blanked is left alone", () => {
 });
 
 // The rule the family would notice first: no ink, tint or half uncovered face
-// on Radha and Krishna. Both ink terms and the reveal itself carry the mask.
+// on Shiva and Parvati. Both ink terms and the reveal itself carry the mask.
 test("every place ink is laid down is held off the deities", () => {
   assert.match(ink, /float veil = a \* 0\.55 \* \(1\.0 - deity\)/);
   assert.match(ink, /mix\(paper, ink, a \* 0\.95 \* \(1\.0 - deity\)\)/);

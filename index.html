@@ -8,7 +8,7 @@
 <meta name="color-scheme" content="only light">
 <!-- iPhones otherwise turn the dates, address and PIN code into blue links. -->
 <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-<meta name="theme-color" content="#14236b">
+<meta name="theme-color" content="#f1e3d6">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://abhishek-and-mansi.netlify.app/">
 <!-- Link preview, mostly for WhatsApp. Marathi, because Marathi is the default
@@ -89,15 +89,13 @@
          does the onerror on app.js if the scripts cannot be fetched. -->
     <script>
       if (window.WebGL2RenderingContext && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-        document.currentScript.parentNode.classList.add("is-blank", "is-paper");
+        document.currentScript.parentNode.classList.add("is-blank");
     </script>
     <!-- The painting is decorative and carries no fact, so its alt is empty.
          assets/ink.js reveals it through moving ink where the phone can; with
          no script, or no WebGL2, it is simply here. -->
-    <img class="hero__painting" alt="" width="1442" height="2516" fetchpriority="high" draggable="false"
-         src="images/wedding/painting-1080.webp"
-         srcset="images/wedding/painting-720.webp 720w, images/wedding/painting-1080.webp 1080w, images/wedding/painting-1442.webp 1442w"
-         sizes="(min-width: 30rem) 30rem, 100vw">
+    <img class="hero__painting" alt="" width="736" height="1468" fetchpriority="high" draggable="false"
+         src="images/wedding/shiv-parvati-himalaya.webp">
     <div class="hero__panel">
       <p class="hero__blessing" data-i18n="hero.blessing">॥ श्री ॥</p>
       <h1 id="hero-names" class="names">
@@ -117,8 +115,8 @@
         <feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="4" seed="7"/>
         <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
-      <path filter="url(#edge-melt)" fill="#f3e9d2" d="M-80 92C-40 92 20 62 95 62S240 104 305 104S430 80 470 80V260H-80Z"/>
-      <g id="edge-art" filter="url(#edge-bleed)" fill="#f3e9d2">
+      <path filter="url(#edge-melt)" d="M-80 92C-40 92 20 62 95 62S240 104 305 104S430 80 470 80V260H-80Z"/>
+      <g id="edge-art" filter="url(#edge-bleed)">
         <path opacity=".4" d="M-20 114C20 100 60 92 100 94S230 130 300 130S390 112 410 106V190H-20Z"/>
         <path opacity=".65" d="M-20 122C20 108 60 100 100 102S230 138 300 138S390 120 410 114V190H-20Z"/>
         <path stroke="#b98f4a" stroke-opacity=".45" stroke-width="1.6" d="M-20 130C20 116 60 108 100 110S230 146 300 146S390 128 410 122V190H-20Z"/>
@@ -171,7 +169,7 @@
   </section>
 
   <section class="venue" aria-labelledby="events-heading">
-    <!-- The block a guest comes back to on the day, on the same cream paper
+    <!-- The block a guest comes back to on the day, on the same paper
          and under the same watercolour edge as the cover. Both ceremonies are
          at the same lawn, so there is one address and one map button. -->
     <svg class="edge" viewBox="0 90 390 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#edge-art"/></svg>
@@ -230,13 +228,13 @@
   <p class="foot__credit">Made by <a href="mailto:sunnyunde@gmail.com">Sunny Unde</a></p>
 </footer>
 
-<!-- Laid paper. Two fields of very faint dots behind everything, so the cream
+<!-- Laid paper. Two fields of very faint dots behind everything, so the page
      reads as a sheet rather than a wall of flat colour. Static markup and pure
      CSS, so it survives a page with no script, and it sits behind the content
      at z-index -1 where it can never take a tap. -->
 <div class="dust" aria-hidden="true"></div>
 
 <script type="module" src="assets/app.js"
-        onerror="document.querySelector('.hero').classList.remove('is-blank', 'is-paper')"></script>
+        onerror="document.querySelector('.hero').classList.remove('is-blank')"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ function channels(name) {
   throw new Error(`--${name} is ${value}, which this test cannot read`);
 }
 
-// One dot of the dust field at its darkest point, laid over the page's cream.
+// One dot of the dust field at its strongest point, laid over the page.
 // The dot is what a letter can land on, so the dot is what gets measured.
 function over(fg, bg, alpha) {
   return fg.map((c, i) => c * alpha + bg[i] * (1 - alpha));
@@ -43,7 +43,7 @@ function ratio(a, b) {
 }
 
 // The alphas are read from the .dust rule for the same reason the palette is
-// read from :root: nobody should be able to darken the dust without this
+// read from :root: nobody should be able to strengthen the dust without this
 // number moving.
 function dustAlpha(rgbToken) {
   const rule = css.match(/\.dust\s*{[\s\S]*?}/);
@@ -53,39 +53,38 @@ function dustAlpha(rgbToken) {
   return Number(found[1]);
 }
 
-const cream = channels("cream");
-const paperHi = channels("paper-hi");
-const paperLo = channels("paper-lo");
-const lotus = channels("lotus");
-const ultramarine = channels("ultramarine");
+const page = channels("page");
+const cardLo = channels("card-lo");
+const accent = channels("accent");
 const WHITE = [255, 255, 255];
-const ink = channels("ink");
-const inkSoft = channels("ink-soft");
+const text = channels("text");
+const textSoft = channels("text-soft");
 const gold = channels("gold");
 
-const dustGold = over(gold, cream, dustAlpha("gold-rgb"));
-const dustInk = over(ink, cream, dustAlpha("ink-rgb"));
+const dustGold = over(gold, page, dustAlpha("gold-rgb"));
+const dustText = over(text, page, dustAlpha("text-rgb"));
 
-// Every pair of text colour and the surface under it, including every stop of
-// the two paper gradients, because a gradient is three backgrounds wearing one
-// declaration and the darkest stop is the one that decides.
+// Every pair of text colour and the surface under it. The text is dark, so
+// the darkest stop of the card gradient is the one that decides.
 const PAIRS = [
-  ["names and dates on the cover while it is paper", ink, cream],
-  ["ceremony dates on a card (lightest stop)", ink, paperHi],
-  ["ceremony dates on a card (darkest stop)", ink, paperLo],
-  ["ceremony names on a card (darkest stop)", lotus, paperLo],
-  ["ceremony place on a card (darkest stop)", inkSoft, paperLo],
-  ["countdown digits on a chip (darkest stop)", ink, paperLo],
-  ["countdown labels on a chip (darkest stop)", inkSoft, paperLo],
-  ["body text on a gold dust dot", ink, dustGold],
-  ["shloka, address and footer on bare cream", inkSoft, cream],
-  ["shloka and footer on a gold dust dot", inkSoft, dustGold],
-  ["shloka and footer on an ink dust dot", inkSoft, dustInk],
-  ["the passed note on a gold dust dot", lotus, dustGold],
-  ["the passed note on an ink dust dot", lotus, dustInk],
-  ["the language toggle", WHITE, ultramarine],
-  ["the map button", ink, gold]
+  ["names on the cover before the painting arrives", text, page],
+  ["ceremony dates and countdown digits on a card", text, cardLo],
+  ["ceremony names on a card", accent, cardLo],
+  ["ceremony place and countdown labels on a card", textSoft, cardLo],
+  ["body text on a gold dust dot", text, dustGold],
+  ["shloka, address and footer on the bare page", textSoft, page],
+  ["shloka and footer on a gold dust dot", textSoft, dustGold],
+  ["shloka and footer on a dark dust dot", textSoft, dustText],
+  ["the mantra and the passed note on a dark dust dot", accent, dustText],
+  ["the language toggle", WHITE, accent],
+  ["the map button", text, gold]
 ];
+
+test("the paper the ink is drawn on is the page's own", () => {
+  const ink = readFileSync(new URL("../assets/ink.js", import.meta.url), "utf8");
+  const paper = ink.match(/vec3 paper = vec3\(([^)]+)\)/)[1].split(",").map((n) => Math.round(Number(n) * 255));
+  assert.deepEqual(paper, page);
+});
 
 test("every text carrying pair measures at least 4.5:1", () => {
   const failures = [];

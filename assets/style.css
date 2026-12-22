@@ -1,25 +1,25 @@
-/* The palette of the Radha and Krishna painting on the cover: ink blue and
-   antique gold on cream paper, with lotus pink as the accent. It lives here
-   only, so the whole look can be retuned from the :root block. */
+/* The palette of the Shiva and Parvati painting on the cover: peach mist,
+   dusk blue, antique gold and the red of her lehenga. The names say what each
+   colour is for, not what it looks like, so a new painting means new values
+   in this block and nothing else. */
 :root {
-  /* Gold and ink are kept as channels, and the colour is derived from them,
+  /* Gold and text are kept as channels, and the colour is derived from them,
      so the printed devices below can ask for the same hue at a chosen alpha
      without a second copy of the hex drifting away from the first. */
-  --gold-rgb: 196, 147, 63;
-  --ink-rgb: 27, 37, 95;
+  --gold-rgb: 206, 156, 84;
+  --text-rgb: 45, 50, 72;
 
-  /* The same cream as the paper in assets/ink.js and the watercolour edge. */
-  --cream: #f3e9d2;
-  /* These two sit either side of cream and give the ceremony cards and the
+  /* The same colour as the paper in assets/ink.js. */
+  --page: #f1e3d6;
+  /* These two sit either side of the page and give the ceremony cards and the
      countdown chips a faint top to bottom grade. */
-  --paper-hi: #fbf4e2;
-  --paper-lo: #efe3c8;
+  --card-hi: #faf1e8;
+  --card-lo: #ecd9c9;
+  --surround: #4a5468;
   --gold: rgb(var(--gold-rgb));
-  --gold-hi: #ffe9a8;
-  --lotus: #8f2a50;
-  --ink: rgb(var(--ink-rgb));
-  --ink-soft: #464d7a;
-  --ultramarine: #14236b;
+  --text: rgb(var(--text-rgb));
+  --text-soft: #5a566a;
+  --accent: #8e2b38;
 
   --display: "Rozha One", serif;
   --script: "Great Vibes", cursive;
@@ -50,8 +50,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 /* "only" tells a browser that darkens pages by itself to leave this one alone:
-   it would turn the paper brown and leave the painting's torn edge pale. */
-html { color-scheme: only light; -webkit-text-size-adjust: 100%; background: var(--ultramarine); }
+   its guesses would shift the page away from the painting. */
+html { color-scheme: only light; -webkit-text-size-adjust: 100%; background: var(--surround); }
 
 body {
   position: relative;
@@ -59,8 +59,8 @@ body {
   max-width: var(--column);
   margin: 0 auto;
   overflow-x: clip;
-  background: var(--cream);
-  color: var(--ink);
+  background: var(--page);
+  color: var(--text);
   font-family: var(--body);
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -90,19 +90,19 @@ html[lang="en"] .hero__event { font-size: max(0.85rem, calc(16.5 * var(--u))); }
   pointer-events: none;
   background-image:
     radial-gradient(circle at 50% 50%, rgba(var(--gold-rgb), 0.16) 0.5px, rgba(var(--gold-rgb), 0) 1.5px),
-    radial-gradient(circle at 50% 50%, rgba(var(--ink-rgb), 0.08) 0.5px, rgba(var(--ink-rgb), 0) 1.4px);
+    radial-gradient(circle at 50% 50%, rgba(var(--text-rgb), 0.08) 0.5px, rgba(var(--text-rgb), 0) 1.4px);
   background-size: 26px 26px, 41px 37px;
   background-position: 0 0, 13px 9px;
 }
 
 /* Laid over the top corner of the painting, on its own dark ground so it reads
-   the same over paper, ink and paint. */
+   the same over sky, ink and paint. */
 .bar { position: absolute; z-index: 4; top: 0.6rem; right: 0.6rem; }
 
 .toggle {
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 999px;
-  background: var(--ultramarine);
+  background: var(--accent);
   color: #fff;
   font: inherit;
   font-size: 0.8rem;
@@ -110,7 +110,7 @@ html[lang="en"] .hero__event { font-size: max(0.85rem, calc(16.5 * var(--u))); }
   padding: 0.35rem 0.8rem;
   cursor: pointer;
 }
-.toggle:focus-visible, .cta:focus-visible { outline: 3px solid var(--lotus); outline-offset: 3px; }
+.toggle:focus-visible, .cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
 main { padding: 0 var(--gutter); }
 
@@ -128,7 +128,7 @@ section { padding: 3rem 0; }
   font-weight: 400;
   font-size: 1.2rem;
   letter-spacing: 0.01em;
-  color: var(--ink);
+  color: var(--text);
   text-align: center;
   margin: 0 0 1.5rem;
 }
@@ -144,13 +144,13 @@ section { padding: 3rem 0; }
 }
 html[lang="mr"] .section__title { font-size: 1.3rem; }
 
-/* The cover: the painting, a night sky laid over its upper half, the ink, and
+/* The cover: the painting, a light haze over the sky behind the names, the ink, and
    the names over all of it. The canvas is added by assets/ink.js and takes no
    pointer events, so the page always scrolls under a finger. */
 .hero {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1442 / 2516;
+  aspect-ratio: 736 / 1468;
   margin-inline: calc(var(--gutter) * -1);
   padding: 0;
   text-align: center;
@@ -167,19 +167,18 @@ html[lang="mr"] .section__title { font-size: 1.3rem; }
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(rgba(9, 15, 52, 0.7), rgba(9, 15, 52, 0.56) 24%, rgba(9, 15, 52, 0.34) 34%, rgba(9, 15, 52, 0) 43%);
+  background: linear-gradient(rgba(241, 227, 214, 0.6), rgba(241, 227, 214, 0.5) 24%, rgba(241, 227, 214, 0) 38%);
 }
 .ink { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-.edge { position: absolute; left: 0; width: 100%; height: calc(160 * var(--u)); pointer-events: none; }
+.edge { position: absolute; left: 0; width: 100%; height: calc(160 * var(--u)); pointer-events: none; fill: var(--page); }
 .hero .edge { bottom: calc(-6 * var(--u)); }
 
 .hero__panel { position: absolute; z-index: 3; inset: calc(10 * var(--u)) 0 auto; pointer-events: none; }
 .hero__panel > *, .names > * {
-  color: #fff;
-  text-shadow: 0.05em 0.07em 0 rgba(20, 16, 48, 0.92), 0 0 0.5em rgba(10, 12, 40, 0.75);
-  transition: color 0.35s ease, text-shadow 0.35s ease;
+  color: var(--text);
+  text-shadow: 0 0 0.5em var(--page), 0 0 0.2em var(--page);
 }
-.hero__panel .hero__blessing, .names .names__amp { color: var(--gold-hi); }
+.hero__panel .hero__blessing, .names .names__amp { color: var(--accent); }
 .hero__blessing { font: calc(23 * var(--u))/1.35 var(--display); margin: 0; }
 .names { margin: 0; font: 400 calc(53 * var(--u))/1.2 var(--display); }
 .names__one { display: block; }
@@ -190,12 +189,6 @@ html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
 /* The facts a guest is here for. The ceremonies section carries the detail. */
 .hero__event { margin: 0; font-size: max(0.82rem, calc(15.5 * var(--u))); line-height: 1.65; -webkit-text-stroke: 0.025em; text-wrap: balance; }
 
-/* While there is paper behind them the names and dates are ink on paper, so
-   they are readable from the first moment however slowly the painting comes. */
-.hero.is-paper .hero__panel > *, .hero.is-paper .names > * {
-  color: var(--ink);
-  text-shadow: 0 0 0.5em var(--cream), 0 0 0.2em var(--cream);
-}
 .hero.is-blank .hero__painting, .hero.is-blank::before { visibility: hidden; }
 
 /* The quietest text in the invocation, with leading well past the body's,
@@ -204,7 +197,7 @@ html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
 .shloka {
   font-size: 1.05rem;
   line-height: 1.95;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   max-width: 24rem;
   margin: 0 auto 1.6rem;
 }
@@ -251,26 +244,26 @@ html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
 /* The invocation and the welcome are centred prose under the cover. One
    measure for every paragraph of running text on the page. */
 .invocation, .welcome, .note { text-align: center; }
-.invocation__om { color: var(--lotus);
+.invocation__om { color: var(--accent);
   font-size: 1.4rem; margin: 0 0 1rem; }
 .lead { margin: 0; text-wrap: pretty; }
 .lead + .lead { margin-top: 1.25rem; }
 .lead--strong { font-size: 1.3rem; line-height: 1.7; text-wrap: balance; }
-.note__sign { color: var(--lotus); font-size: 1.2rem; margin: 1.25rem 0 0; }
+.note__sign { color: var(--accent); font-size: 1.2rem; margin: 1.25rem 0 0; }
 
 /* Two ceremony cards, side by side where they fit and stacked on a narrow
    phone. Same paper as the countdown chips. */
 .events { list-style: none; padding: 0; margin: 0 0 2rem;
   display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .events__card {
-  background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo));
+  background: linear-gradient(180deg, var(--card-hi), var(--card-lo));
   border: 1px solid rgba(var(--gold-rgb), 0.38);
   border-radius: 2px;
   padding: 1rem 1.1rem;
 }
-.events__name { font: 400 1.4rem/1.5 var(--display); color: var(--lotus); margin: 0 0 0.35rem; }
-.events__when { margin: 0; color: var(--ink); }
-.events__where { margin: 0.35rem 0 0; color: var(--ink-soft); font-size: 0.95rem; }
+.events__name { font: 400 1.4rem/1.5 var(--display); color: var(--accent); margin: 0 0 0.35rem; }
+.events__when { margin: 0; color: var(--text); }
+.events__where { margin: 0.35rem 0 0; color: var(--text-soft); font-size: 0.95rem; }
 
 .countdown { text-align: center; padding: 3.25rem 0; }
 .clock { list-style: none; display: flex; justify-content: center; flex-wrap: wrap;
@@ -282,20 +275,19 @@ html[lang="en"] .names__one::first-letter { font-size: 1.2em; line-height: 0; }
    fourth one onto a row of its own. */
 .clock li {
   min-width: 4.5rem;
-  background: linear-gradient(180deg, var(--paper-hi), var(--paper-lo));
+  background: linear-gradient(180deg, var(--card-hi), var(--card-lo));
   border: 1px solid rgba(var(--gold-rgb), 0.38);
   border-radius: 2px;
   padding: 0.9rem 0.5rem;
-  box-shadow: 0 1px 1px rgba(var(--ink-rgb), 0.05), 0 5px 12px rgba(var(--ink-rgb), 0.05);
 }
 .clock__n { display: block; font-family: var(--display); font-size: 2rem; line-height: 1;
   font-variant-numeric: tabular-nums; }
 .clock__l { display: block; font-size: 0.7rem; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--ink-soft); margin-top: 0.35rem; }
+  text-transform: uppercase; color: var(--text-soft); margin-top: 0.35rem; }
 html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-size: 0.8rem; }
-.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--lotus); }
+.countdown__passed { font-family: var(--display); font-size: 1.5rem; color: var(--accent); }
 
-/* The practical half of the invitation. The same cream paper as the cover,
+/* The practical half of the invitation. The same paper as the cover,
    starting from the same watercolour edge, and bleeding to the edges of the
    column so the ink has the whole width to move in. */
 .venue {
@@ -305,20 +297,20 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
   margin-inline: calc(var(--gutter) * -1);
   padding: calc(88 * var(--u)) var(--gutter) 4rem;
   text-align: center;
-  background: var(--cream);
+  background: var(--page);
 }
 .venue .edge { top: 0; height: calc(70 * var(--u)); }
 .venue__inner { position: relative; z-index: 3; }
 
 .venue__name { font-family: var(--display); font-size: 1.75rem; line-height: 1.35; margin: 0;
   text-wrap: balance; }
-.venue__address { color: var(--ink-soft); max-width: 26rem; margin: 0.4rem auto 1.75rem;
+.venue__address { color: var(--text-soft); max-width: 26rem; margin: 0.4rem auto 1.75rem;
   text-wrap: balance; }
 
 /* Pressing it, or arriving at it, lets ink out around it. */
 .cta {
   display: inline-block; text-decoration: none;
-  color: var(--ink); font-size: 1.15rem; line-height: 1.4;
+  color: var(--text); font-size: 1.15rem; line-height: 1.4;
   padding: 0.8rem 1.8rem;
   border-radius: 999px;
   background: var(--gold);
@@ -326,7 +318,7 @@ html[lang="mr"] .clock__l { text-transform: none; letter-spacing: 0.02em; font-s
 }
 .cta:active { transform: scale(0.97); }
 
-.foot { text-align: center; padding: 2.5rem var(--gutter) 3.5rem; color: var(--ink-soft);
+.foot { text-align: center; padding: 2.5rem var(--gutter) 3.5rem; color: var(--text-soft);
   font-size: 0.9rem; }
 .foot__credit { margin: 2.5rem 0 0; text-align: right; font-size: 0.75rem; }
 .foot__credit a { color: inherit; }
