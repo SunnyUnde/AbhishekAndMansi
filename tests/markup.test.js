@@ -215,3 +215,14 @@ test("no long lived cache header is set on the unhashed asset paths", () => {
 test("the footer credit links the maker's name to their email", () => {
   assert.match(html, /<p class="foot__credit">Made by <a href="mailto:sunnyunde@gmail\.com">Sunny Unde<\/a><\/p>/);
 });
+
+test("the groom is named first on the cover, in the title and on the preview card", () => {
+  const groomFirst = (text, groom, bride) => assert.ok(text.indexOf(groom) >= 0 && text.indexOf(groom) < text.indexOf(bride), text);
+  groomFirst(html.match(/<h1[\s\S]*?<\/h1>/)[0], "hero.groom", "hero.bride");
+  for (const key of ["meta.title", "meta.description", "welcome.announce"]) {
+    groomFirst(CONTENT.strings[key].mr, "अभिषेक", "मानसी");
+    groomFirst(CONTENT.strings[key].en, "Abhishek", "Mansi");
+  }
+  const card = readFileSync(new URL("../images/og-preview.html", import.meta.url), "utf8");
+  groomFirst(card.match(/<p class="names">.*<\/p>/)[0], "अभिषेक", "मानसी");
+});

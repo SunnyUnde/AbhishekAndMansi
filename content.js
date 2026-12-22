@@ -24,21 +24,21 @@ export const CONTENT = Object.freeze({
   siteUrl: "https://abhishek-and-mansi.netlify.app",
 
   strings: {
-    "meta.title": { mr: "मानसी आणि अभिषेक | शुभ विवाह", en: "Mansi and Abhishek | Wedding" },
+    "meta.title": { mr: "अभिषेक आणि मानसी | शुभ विवाह", en: "Abhishek and Mansi | Wedding" },
     "meta.description": {
-      mr: "मानसी आणि अभिषेक यांचा शुभ विवाह सोहळा, 31 डिसेंबर 2026, संजोग लॉन्स, अहिल्यानगर.",
-      en: "The wedding of Mansi and Abhishek, 31 December 2026, Sanjog Lawns, Ahilyanagar."
+      mr: "अभिषेक आणि मानसी यांचा शुभ विवाह सोहळा, 31 डिसेंबर 2026, संजोग लॉन्स, अहिल्यानगर.",
+      en: "The wedding of Abhishek and Mansi, 31 December 2026, Sanjog Lawns, Ahilyanagar."
     },
 
     "nav.toggle": { mr: "English", en: "मराठी" },
     "nav.toggleLabel": { mr: "भाषा बदला", en: "Change language" },
 
     // The cover. "श्री" and "Weds" are written the same in both languages, as
-    // on the printed invitation. The bride's name comes first, as it does there.
+    // on the printed invitation. The groom's name comes first.
     "hero.blessing": { mr: "श्री", en: "श्री" },
-    "hero.bride": { mr: "मानसी", en: "Mansi" },
-    "hero.weds": { mr: "Weds", en: "Weds" },
     "hero.groom": { mr: "अभिषेक", en: "Abhishek" },
+    "hero.weds": { mr: "Weds", en: "Weds" },
+    "hero.bride": { mr: "मानसी", en: "Mansi" },
     "hero.haldi": { mr: "हळद: बुधवार, 30 डिसेंबर 2026", en: "Haldi: Wednesday, 30 December 2026" },
     "hero.vivah": {
       mr: "विवाह: गुरुवार, 31 डिसेंबर 2026, दुपारी 12:35",
@@ -71,8 +71,8 @@ export const CONTENT = Object.freeze({
       en: "The whole Unde family warmly invites you"
     },
     "welcome.announce": {
-      mr: "श्री गणेशाच्या कृपेने मानसी आणि अभिषेक यांचा शुभ विवाह सोहळा 31 डिसेंबर 2026 रोजी संपन्न होणार आहे.",
-      en: "By the grace of Shri Ganesh, Mansi and Abhishek will be married on 31 December 2026."
+      mr: "श्री गणेशाच्या कृपेने अभिषेक आणि मानसी यांचा शुभ विवाह सोहळा 31 डिसेंबर 2026 रोजी संपन्न होणार आहे.",
+      en: "By the grace of Shri Ganesh, Abhishek and Mansi will be married on 31 December 2026."
     },
 
     "events.heading": { mr: "कार्यक्रम", en: "Ceremonies" },
